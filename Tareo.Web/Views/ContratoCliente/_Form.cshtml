@@ -1,0 +1,105 @@
+﻿@model Tareo.Web.Models.ContratoCliente.ContratoClienteViewModel
+<script>
+    var key = '@Model.Key';
+</script>
+<link href="~/lib/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
+<link href="~/lib/bootstrap-datepicker/css/bootstrap-datepicker3.min.css" rel="stylesheet" />
+<link href="~/lib/datatables.net-bs5/dataTables.bootstrap5.min.css" rel="stylesheet" />
+<link href="~/css/acordion.css" rel="stylesheet" />
+<form id="frmAccion" enctype="multipart/form-data" autocomplete="off">
+    <div class="forms row">
+        <div class="form-group col-md-3">
+            <label asp-for="NumeroContrato" class="control-label"></label>
+            <input asp-for="NumeroContrato" maxlength="50" required class="form-control mayuscula" />
+        </div>
+        <div class="form-group col-md-5">
+            <label asp-for="CodCliente" class="control-label"></label>
+            <select asp-for="CodCliente" required class="form-control" data-live-search="true">
+            </select>
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="CodCentroCosto" class="control-label"></label>
+            <select asp-for="CodCentroCosto" required class="form-control" data-live-search="true">
+            </select>
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="Descripcion" class="control-label"></label>
+            <input asp-for="Descripcion" maxlength="150" required class="form-control mayuscula" />
+        </div>
+        <div class="form-group col-md-2">
+            <label asp-for="FechaInicio" class="control-label"></label>
+            <input asp-for="FechaInicio" type="text" required class="form-control datepicker" />
+        </div>
+        <div class="form-group col-md-2">
+            <label asp-for="FechaTermino" class="control-label"></label>
+            <input asp-for="FechaTermino" type="text" required class="form-control datepicker" />
+        </div>
+        <div class="form-group col-md-2">
+            <label asp-for="CodMoneda" class="control-label"></label>
+            <select asp-for="CodMoneda" required class="form-control">
+            </select>
+        </div>
+        <div class="form-group col-md-2">
+            <label asp-for="MontoTotal" class="control-label"></label>
+            <input asp-for="MontoTotal" type="number" required class="form-control" />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="Sponsor" class="control-label"></label>
+            <input asp-for="Sponsor" class="form-control mayuscula" />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="JefeProyecto" class="control-label"></label>
+            <input asp-for="JefeProyecto" class="form-control mayuscula" />
+        </div>
+        <div class="form-group col-md-2">
+            <label asp-for="MontoUsado" class="control-label"></label>
+            <input asp-for="MontoUsado" type="number" disabled class="form-control" />
+        </div>
+        <div class="form-group col-md-2">
+            <label asp-for="MontoFacturado" class="control-label"></label>
+            <input asp-for="MontoFacturado" type="number" disabled class="form-control" />
+        </div>
+        <div class="form-group col-md-12 accordion" id="cargoRecurso">
+            <div class="card-header collapsed cab-accordion" data-toggle="collapse" data-target="#collapseCargoRecurso" aria-expanded="true" aria-controls="collapseCargoRecurso">
+                Partidas de Recursos
+            </div>
+            <div id="collapseCargoRecurso" style="padding-left:0px; padding-right:0px;" class="card-body collapse det-accordion" aria-labelledby="headingOne" data-parent="#cargoRecurso">
+                <div class="forms row">
+                    <div class="form-group col-md-10">
+                        <div class="table-responsive" style="padding-top: 5px; padding-right:5px;">
+                            <table class="table table-bordered table-hover" id="tblCargoRecurso" style="width:100%;">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th>
+                                            #
+                                        </th>
+                                        <th>
+                                            Partida Recurso
+                                        </th>
+                                        <th>
+                                            Tipo Recurso
+                                        </th>
+                                        <th style="max-width:30px; width:30px;">
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <button type="button" class="btn btn-primary btn-min-width" style="float:left;" id="btnNuevoCargoRecurso"><i class="fas fa-plus"></i> Nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="line"></div>
+        <div class="form-group col-md-12">
+            <div class="offset-sm-4 col-md-12">
+                <a class="btn btn-default btn-min-width" asp-action="index"><i class="fas fa-arrow-left"></i> Cancelar</a>
+                <button type="submit" id="btnGuardar" class="btn btn-primary btn-min-width"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+</form>

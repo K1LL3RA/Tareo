@@ -1,0 +1,30 @@
+﻿<environment names="Development">
+    <script src="~/js/cliente/cliente-registro-unidad.js"></script>
+</environment>
+<environment names="Production">
+    <script src="~/js/cliente/cliente-registro-unidad.min.js"></script>
+</environment>
+<div id="unidadModal" tabindex="-1" role="dialog" aria-labelledby="titulo" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="titulo" class="modal-title">Unidad de Negocio</h4>
+            </div>
+            <div class="modal-body">
+                <form id="frmUnidad">
+                    <div class="forms row">
+                        <div class="form-group col-md-12">
+                            <label for="UnidadCliente" class="control-label">Unidad</label>
+                            <input id="UnidadCliente" data-val="true" name="UnidadCliente" required maxlength="150" class="form-control mayuscula" />
+                            <input type="hidden" id="KeyUnidad" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" data-dismiss="modal" class="btn-min-width btn btn-default"> Cerrar</button>
+                        <button type="submit" id="btnAceptarUnidad" class="btn-min-width btn btn-primary"> Agregar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

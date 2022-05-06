@@ -1,0 +1,126 @@
+﻿@{
+    var url = ViewContext.RouteData;
+    var act = url.Values["action"].ToString();
+    if (act == "Edit" || act == "Create")
+        act = "Index";
+    var idMenu = url.Values["controller"].ToString() + act;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MASS | @ViewData["Title"]</title>
+    <meta name="description" content="Bienvenido al sistema de valorización - MASS de OCA Global" />
+    <meta name="og:image" content="https://ocaglobal.com/themes/ledel-foundation6-october/assets/img/logo.svg">
+    <environment names="Development">
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/lib/font-awesome/css/fontawesome.min.css" />
+        <link rel="stylesheet" href="~/lib/font-awesome/css/solid.min.css" />
+        <link rel="stylesheet" href="~/lib/messenger/css/messenger.min.css" />
+        <link rel="stylesheet" href="~/lib/messenger/css/messenger-theme-flat.min.css" />
+        <link rel="stylesheet" href="~/css/loading.css" />
+        <link rel="stylesheet" href="~/css/input-requerido.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    </environment>
+    <environment names="Production">
+        <link href="~/css/site.min.css" rel="stylesheet" asp-append-version="true" />
+    </environment>
+    <link rel="shortcut icon" href="~/favicon.png" />
+</head>
+<body style="padding-top: 80px;">
+    <div class="page">
+        <header class="header">
+            <nav class="navbar">
+                <div class="container-fluid">
+                    <div class="navbar-holder d-flex align-items-center justify-content-between">
+                        <div class="navbar-header">
+                            <a asp-action="index" asp-controller="home" class="navbar-brand">
+                                <div class="brand-text brand-big">
+                                    <img src="~/img/logo.svg" class="logo-oca-header" alt="OCA Global Investments" />
+                                </div>
+                                <div class="brand-text brand-small"><strong>OCA Global</strong></div>
+                            </a>
+                            <a id="toggle-btn" href="#" class="menu-btn active"><span></span><span></span><span></span></a>
+                        </div>
+                        <ul class="nav-menu list-unstyled d-flex flex-md-row align-items-md-center">
+                            <li class="nav-item"><a asp-action="cerrarsesion" asp-controller="login" class="nav-link logout">Cerrar sesión<i class="fas fa-sign-out-alt"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <div class="page-content d-flex align-items-stretch">
+            <nav class="side-navbar">
+                <partial name="_Menu">
+            </nav>
+            <div class="content-inner">
+                <header class="page-header">
+                    <div class="container-fluid">
+                        <h2 class="no-margin-bottom">@ViewData["Title"]</h2>
+                    </div>
+                </header>
+                <section class="dashboard-counts no-padding-bottom">
+                    <div class="container-fluid" style="padding-left:10px; padding-right:10px;">
+                        @RenderBody()
+                    </div>
+                </section>
+                <footer class="main-footer">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <p>&copy; @DateTime.Now.Year OCA Global Investments S.L.</p>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+    <div id="loading">
+        <div id="loadingcontent">
+            <div id="loader">
+            </div>
+            <span id="spTextoProgreso">Procesando...</span>
+        </div>
+    </div>
+    <input type="hidden" id="URL_BASE" value="@Url.Content("~/")" />
+    <environment names="Development">
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+        <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="~/lib/messenger/js/messenger.min.js"></script>
+        <script src="~/js/message-box.js"></script>
+        <script src="~/js/constantes.js"></script>
+        <script src="~/js/convert.js"></script>
+        <script src="~/js/util.js"></script>
+        <script src="~/js/loading.js"></script>
+        <script src="~/js/ajax.js"></script>
+        <script src="~/js/site.js" asp-append-version="true"></script>
+    </environment>
+    <environment names="Production">
+        <script src="~/js/site.min.js" asp-append-version="true"></script>
+    </environment>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        var msgInfo = "@Html.Raw(TempData[Tareo.Infrastructure.Constantes.VariablesTempData.MENSAJE])";
+        $(document).ready(function () {
+            if (msgInfo != 'null' && msgInfo != '')
+                MessageBox.info(msgInfo);
+            let idMenu = $('#@idMenu.ToLower()');
+            if (idMenu !== undefined) {
+                $(".side-navbar .list-unstyled .active").removeClass();
+                idMenu.parent().addClass("active");
+                if (idMenu.parent().parent().prop('nodeName') === "UL") {
+                    idMenu.parent().parent().addClass("in show");
+                }
+                if (idMenu.parent().parent().parent().prop('nodeName') === "LI") {
+                    idMenu.parent().parent().parent().children('a').attr("aria-expanded", "true");
+                    idMenu.parent().parent().parent().addClass("active");
+                }
+            }
+        });
+    </script>
+</body>
+</html>

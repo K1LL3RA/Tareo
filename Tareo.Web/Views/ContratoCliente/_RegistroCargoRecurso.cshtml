@@ -1,0 +1,34 @@
+﻿<environment names="Development">
+    <script src="~/js/contrato-cliente/contrato-cliente-registro-cargo-recurso.js" asp-append-version="true"></script>
+</environment>
+<environment names="Production">
+    <script src="~/js/contrato-cliente/contrato-cliente-registro-cargo-recurso.min.js" asp-append-version="true"></script>
+</environment>
+<div id="cargoRecursoModal" tabindex="-1" role="dialog" aria-labelledby="titulo" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="titulo" class="modal-title">Cargo Recurso</h4>
+            </div>
+            <div class="modal-body">
+                <form id="frmCargoRecurso">
+                    <div class="forms row">
+                        <div class="form-group col-md-4">
+                            <label for="CodTipoRecurso" class="control-label">Tipo Recurso</label>
+                            <select id="CodTipoRecurso" name="CodTipoRecurso" data-val="true" required class="form-control">
+                            </select>
+                        </div>
+                        <div class="form-group col-md-8">
+                            <label for="CargoRecurso" class="control-label">Partida Recurso</label>
+                            <input id="CargoRecurso" data-val="true" name="CargoRecurso" required maxlength="150" class="form-control mayuscula" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" data-dismiss="modal" class="btn-min-width btn btn-default"> Cerrar</button>
+                        <button type="submit" id="btnAceptarCargoRecurso" class="btn-min-width btn btn-primary"> Agregar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

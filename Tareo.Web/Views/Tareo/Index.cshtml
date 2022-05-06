@@ -1,0 +1,110 @@
+﻿
+@{
+    ViewData["Title"] = "Tareos";
+    string sesion = "";
+    if (TempData["sesion"] != null)
+        sesion = TempData["sesion"].ToString();
+}
+@section Scripts{
+    <environment names="Development">
+        <script src="~/lib/datatables.net/jquery.dataTables.min.js"></script>
+        <script src="~/lib/datatables.net-bs5/dataTables.bootstrap5.min.js"></script>
+        <script src="~/lib/datatables.net-select/dataTables.select.min.js"></script>
+        <script src="~/js/datatables.net-spanish.js"></script>
+        <script src="~/lib/datatables.net-select-bs5/select.bootstrap5.min.js"></script>
+        <script src="~/lib/bootstrap-select/js/bootstrap-select.min.js"></script>
+        <script src="~/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js"></script>
+        <script src="~/lib/bootstrap-daterangepicker/moment.min.js"></script>
+        <script src="~/lib/moment.js/locale/es.min.js"></script>
+        <script src="~/lib/bootstrap-daterangepicker/daterangepicker.min.js"></script>
+        <script src="~/js/service/item-service.js" asp-append-version="true"></script>
+        <script src="~/js/service/util-service.js" asp-append-version="true"></script>
+        <script src="~/js/service/tipo-tareo-service.js" asp-append-version="true"></script>
+        <script src="~/js/service/tareo-service.js" asp-append-version="true"></script>
+        <script src="~/js/service/cotizacion-cliente-concepto-service.js" asp-append-version="true"></script>
+        <script src="~/js/service/tareo-concepto-cotizacion-service.js" asp-append-version="true"></script>
+        <script src="~/js/tareo/tareo-index.js" asp-append-version="true"></script>
+    </environment>
+    <environment names="Production">
+        <script src="~/js/tareo/tareo-index.min.js" asp-append-version="true"></script>
+    </environment>
+    <script>
+        let sesionTmp = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(sesion));
+        var model = null;
+        if (sesionTmp != "")
+            model = JSON.parse(sesionTmp);
+    </script>
+}
+<environment names="Development">
+    <link href="~/lib/datatables.net-bs5/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap-daterangepicker/daterangepicker.min.css" rel="stylesheet" />
+    <link href="~/css/estado.css" rel="stylesheet" />
+    <link href="~/css/tareo.css" rel="stylesheet" asp-append-version="true" />
+</environment>
+<environment names="Production">
+    <link href="~/css/tareo.min.css" rel="stylesheet" asp-append-version="true" />
+</environment>
+<div style="padding-top:10px;" id="divConenedor">
+    <div class="card">
+        <div class="card-body" style="padding-left: 15px; padding-right:15px;">
+            <form class="form" autocomplete="off" id="frmTareo">
+                <div class="row">
+                    <div class="form-group col-md-2 label-filtro"> Cliente:</div>
+                    <div class="form-group col-md-5">
+                        <select id="CodCliente" name="CodCliente" required data-val="true" class="form-control" data-live-search="true">
+                        </select>
+                    </div>
+                    <div class="form-group col-md-5"></div>
+                </div>
+                <div class="row dp-cliente" style="display:none;">
+                    <div class="form-group col-md-2 label-filtro"> Unidad:</div>
+                    <div class="form-group col-md-5">
+                        <select id="CodUnidadCliente" name="CodUnidadCliente" data-val="true" required class="form-control" data-live-search="true">
+                        </select>
+                    </div>
+                    <div class="form-group col-md-5"></div>
+                </div>
+                <div class="row dp-cliente dp-unidad" style="display:none;">
+                    <div class="form-group col-md-2 label-filtro"> Frente:</div>
+                    <div class="form-group col-md-5">
+                        <select id="CodFrenteCliente" name="CodFrenteCliente" data-val="true" required class="form-control" data-live-search="true">
+                        </select>
+                    </div>
+                    <div class="form-group col-md-5"></div>
+                </div>
+                <div class="row dp-cliente dp-unidad" style="display:none;">
+                    <div class="form-group col-md-2 label-filtro"> Cotización:</div>
+                    <div class="form-group col-md-5">
+                        <select id="CodCotizacionCliente" name="CodCotizacionCliente" data-val="true" required class="form-control" data-live-search="true">
+                        </select>
+                    </div>
+                    <div class="form-group col-md-5"></div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-2 label-filtro"> Fechas:</div>
+                    <div class="form-group col-md-5">
+                        <input type="text" id="Fechas" required class="form-control" />
+                    </div>
+                    <div class="form-group col-md-5"><button type="submit" id="btnBuscar" class="btn btn-primary btn-min-width"><i class="fas fa-search"></i> Buscar</button></div>
+                </div>
+            </form>
+            <hr />
+            <div id="divEstado" style="padding-bottom:5px; text-align: center;">
+                <span class="estado estado-3 estado-min-width">Facturable</span>
+                <span class="estado estado-7 estado-min-width">No Facturable</span>
+                <span class="estado estado-6 estado-min-width"><i class="fas fa-check-circle"></i> Valorizado</span>
+                <span class="estado estado-8 estado-min-width">Pendiente</span>
+                <span class="estado estado-4 estado-min-width">Otros costos</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered table-tareo" style="width:100%;" id="tblTareo">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+                <ul id="ulMenu" class="dropdown-menu dropdown-menu-context">
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

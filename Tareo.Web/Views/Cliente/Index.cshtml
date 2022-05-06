@@ -1,0 +1,70 @@
+﻿
+@{
+    ViewData["Title"] = "Clientes";
+    string sesion = "";
+    if (TempData["sesion"] != null)
+        sesion = TempData["sesion"].ToString();
+}
+@section Scripts{
+    <environment names="Development">
+        <script src="~/lib/datatables.net/jquery.dataTables.min.js"></script>
+        <script src="~/lib/datatables.net-bs5/dataTables.bootstrap5.min.js"></script>
+        <script src="~/js/datatables.net-spanish.js"></script>
+        <script src="~/js/service/cliente-service.js"></script>
+        <script src="~/js/cliente/cliente-index.js" asp-append-version="true"></script>
+    </environment>
+    <environment names="Production">
+        <script src="~/js/cliente/cliente-index.min.js" asp-append-version="true"></script>
+    </environment>
+    <script>
+        let sesionTmp = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(sesion));
+        var model = null;
+        if (sesionTmp != "")
+            model = JSON.parse(sesionTmp);
+    </script>
+}
+<link href="~/lib/datatables.net-bs5/dataTables.bootstrap5.min.css" rel="stylesheet" />
+<div style="padding-top:10px;" id="divContenedor">
+    <div class="card">
+        <div class="card-body card-body-child">
+            <div class="form">
+                <div class="row">
+                    <div class="form-group col-md-2 label-filtro"> Ruc:</div>
+                    <div class="form-group col-md-5">
+                        <input type="text" id="Ruc" class="form-control" />
+                    </div>
+                    <div class="form-group col-md-5"></div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-2 label-filtro"> Razón Social:</div>
+                    <div class="form-group col-md-5">
+                        <input type="text" id="RazonSocial" class="form-control" />
+                    </div>
+                    <div class="form-group col-md-5">
+                        <button type="button" id="btnBuscar" class="btn btn-primary btn-min-width"><i class="fas fa-search"></i> Buscar</button>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div class="acciones-index">
+                <a class="btn btn-primary btn-min-width" style="float:right; margin-right:3px; margin-top:0px;" asp-action="create" asp-controller="cliente"><i class="fas fa-plus"></i> Nuevo</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" width="100%" id="tblCliente">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Ruc</th>
+                            <th>
+                                Rezón Social
+                            </th>
+                            <th style="width:30px;max-width:30px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

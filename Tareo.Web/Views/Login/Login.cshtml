@@ -1,0 +1,40 @@
+﻿@model Tareo.Web.Models.UsuarioModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+            let urlOri = new URLSearchParams(window.location.search);
+            $("#UrlDestino").val(urlOri.get('arg'));
+        });
+
+    </script>
+}
+<form asp-action="Login" method="post" id="frmAccion">
+    <input type="hidden" asp-for="UrlDestino" />
+    @if (ViewData.ModelState.Any(x => x.Value.Errors.Any()))
+    {
+        <div class="alert alert-danger">
+            <a href="#" class="close" data-dismiss="alert">×</a>
+            <div asp-validation-summary="ModelOnly"></div>
+        </div>
+    }
+    <div class="text-center mb-2 titulo">
+        <img src="~/img/logo.svg" class="logo-oca" alt="OCA Global Investments" />
+        <br />
+        Sistema de valorización - MASS
+    </div>
+    <div class="form-group">
+        <label asp-for="Usuario" class="control-label label"></label>
+        <input asp-for="Usuario" required autocomplete="username" data-val="true" maxlength="20" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Contrasena" class="control-label label"></label>
+        <input asp-for="Contrasena" type="password" autocomplete="current-password" maxlength="20" required class="form-control" />
+    </div>
+    <div className="form-group divButtonSesion">
+        <input id="register" type="submit" value="Iniciar sesión" class="btn btn-primary buttonSesion" />
+    </div>
+</form>

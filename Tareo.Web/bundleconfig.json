@@ -1,0 +1,375 @@
+[
+  {
+    "outputFileName": "wwwroot/css/site.min.css",
+    "inputFiles": [
+      "wwwroot/lib/bootstrap/dist/css/bootstrap.min.css",
+      "wwwroot/lib/font-awesome/css/fontawesome.min.css",
+      "wwwroot/lib/font-awesome/css/solid.min.css",
+      "wwwroot/lib/messenger/css/messenger.css",
+      "wwwroot/lib/messenger/css/messenger-theme-flat.css",
+      "wwwroot/css/loading.css",
+      "wwwroot/css/input-requerido.css",
+      "wwwroot/css/site.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/site-login.min.css",
+    "inputFiles": [
+      "wwwroot/lib/bootstrap/dist/css/bootstrap.min.css",
+      "wwwroot/lib/font-awesome/css/fontawesome.min.css",
+      "wwwroot/lib/font-awesome/css/solid.min.css",
+      "wwwroot/css/input-requerido.css",
+      "wwwroot/css/loading.css",
+      "wwwroot/css/site-login.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/site-login.min.js",
+    "inputFiles": [
+      "wwwroot/lib/jquery/dist/jquery.min.js",
+      "wwwroot/lib/jquery-validation/dist/jquery.validate.min.js",
+      "wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
+      "wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js",
+      "wwwroot/js/site-login.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/site.min.js",
+    "inputFiles": [
+      "wwwroot/lib/jquery/dist/jquery.min.js",
+      "wwwroot/lib/jquery-validation/dist/jquery.validate.min.js",
+      "wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
+      "wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js",
+      "wwwroot/lib/messenger/js/messenger.min.js",
+      "wwwroot/js/message-box.js",
+      "wwwroot/js/constantes.js",
+      "wwwroot/js/convert.js",
+      "wwwroot/js/util.js",
+      "wwwroot/js/loading.js",
+      "wwwroot/js/ajax.js",
+      "wwwroot/js/site.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/cliente/cliente-index.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/js/service/cliente-service.js",
+      "wwwroot/js/cliente/cliente-index.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/cliente/cliente-registro.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/js/service/util-service.js",
+      "wwwroot/js/service/cliente-service.js",
+      "wwwroot/js/service/unidad-cliente-service.js",
+      "wwwroot/js/cliente/cliente-registro.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/cliente/cliente-registro-unidad.min.js",
+    "inputFiles": [
+      "wwwroot/js/cliente/cliente-registro-unidad.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/contrato-cliente/contrato-cliente-index.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/contrato-cliente-service.js",
+      "wwwroot/js/contrato-cliente/contrato-cliente-index.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/contrato-cliente/contrato-cliente-registro.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/lib/bootstrap-datepicker/js/bootstrap-datepicker.min.js",
+      "wwwroot/lib/bootstrap-datepicker/locales/bootstrap-datepicker.es.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/util-service.js",
+      "wwwroot/js/service/contrato-cliente-service.js",
+      "wwwroot/js/service/cargo-recurso-service.js",
+      "wwwroot/js/contrato-cliente/contrato-cliente-registro.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/contrato-cliente/contrato-cliente-registro-cargo-recurso.min.js",
+    "inputFiles": [
+      "wwwroot/js/contrato-cliente/contrato-cliente-registro-cargo-recurso.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/recurso/recurso-index.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/recurso-service.js",
+      "wwwroot/js/recurso/recurso-index.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/recurso/recurso-registro.min.js",
+    "inputFiles": [
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/recurso-service.js",
+      "wwwroot/js/recurso/recurso-registro.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/frente-cliente/frente-cliente-index.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/frente-cliente-service.js",
+      "wwwroot/js/frente-cliente/frente-cliente-index.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/frente-cliente/frente-cliente-registro.min.js",
+    "inputFiles": [
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/frente-cliente-service.js",
+      "wwwroot/js/frente-cliente/frente-cliente-registro.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/cotizacion-cliente/cotizacion-cliente-registro-recurso.min.js",
+    "inputFiles": [
+      "wwwroot/js/service/cargo-recurso-service.js",
+      "wwwroot/js/cotizacion-cliente/cotizacion-cliente-registro-recurso.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/recurso/recurso-busqueda.min.js",
+    "inputFiles": [
+      "wwwroot/js/service/recurso-service.js",
+      "wwwroot/js/recurso/recurso-busqueda.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/tareo/tareo-index.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/lib/datatables.net-select/dataTables.select.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/lib/datatables.net-select-bs5/select.bootstrap5.min.js",
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/lib/bootstrap-daterangepicker/moment.min.js",
+      "wwwroot/lib/moment.js/locale/es.min.js",
+      "wwwroot/lib/bootstrap-daterangepicker/daterangepicker.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/util-service.js",
+      "wwwroot/js/service/tipo-tareo-service.js",
+      "wwwroot/js/service/tareo-service.js",
+      "wwwroot/js/service/cotizacion-cliente-concepto-service.js",
+      "wwwroot/js/service/tareo-concepto-cotizacion-service.js",
+      "wwwroot/js/tareo/tareo-index.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/tareo.min.css",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.css",
+      "wwwroot/lib/bootstrap-select/css/bootstrap-select.min.css",
+      "wwwroot/lib/bootstrap-daterangepicker/daterangepicker.min.css",
+      "wwwroot/css/estado.css",
+      "wwwroot/css/tareo.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/tareo/tareo-index-valorizacion.min.js",
+    "inputFiles": [
+      "wwwroot/js/service/valorizacion-service.js",
+      "wwwroot/js/tareo/tareo-index-valorizacion.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/tareo/tareo-index-concepto.min.js",
+    "inputFiles": [
+      "wwwroot/js/tareo/tareo-index-concepto.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/valorizacion/valorizacion-index.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/lib/bootstrap-daterangepicker/moment.min.js",
+      "wwwroot/lib/moment.js/locale/es.min.js",
+      "wwwroot/lib/bootstrap-daterangepicker/daterangepicker.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/valorizacion-service.js",
+      "wwwroot/js/valorizacion/valorizacion-index.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/valorizacion.min.css",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.css",
+      "wwwroot/lib/bootstrap-select/css/bootstrap-select.min.css",
+      "wwwroot/lib/bootstrap-daterangepicker/daterangepicker.min.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/valorizacion/valorizacion-registro.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/util-service.js",
+      "wwwroot/js/service/frente-cliente-service.js",
+      "wwwroot/js/service/cotizacion-cliente-service.js",
+      "wwwroot/js/service/valorizacion-service.js",
+      "wwwroot/js/service/valorizacion-adjunto-service.js",
+      "wwwroot/js/valorizacion/valorizacion-registro.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/valorizacion-registro.min.css",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.css",
+      "wwwroot/lib/bootstrap-select/css/bootstrap-select.min.css",
+      "wwwroot/css/acordion.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/cotizacion-cliente/cotizacion-cliente-index.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/cotizacion-cliente-service.js",
+      "wwwroot/js/cotizacion-cliente/cotizacion-cliente-index.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/cotizacion-cliente/cotizacion-cliente-registro.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/util-service.js",
+      "wwwroot/js/service/frente-cliente-service.js",
+      "wwwroot/js/service/cotizacion-cliente-service.js",
+      "wwwroot/js/service/cotizacion-cliente-recurso-service.js",
+      "wwwroot/js/service/cotizacion-cliente-concepto-service.js",
+      "wwwroot/js/cotizacion-cliente/cotizacion-cliente-registro.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/cotizacion-cliente/cotizacion-cliente-registro-concepto.min.js",
+    "inputFiles": [
+      "wwwroot/js/cotizacion-cliente/cotizacion-cliente-registro-concepto.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/reporte/reporte-tareo.min.js",
+    "inputFiles": [
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/lib/bootstrap-daterangepicker/moment.min.js",
+      "wwwroot/lib/moment.js/locale/es.min.js",
+      "wwwroot/lib/bootstrap-daterangepicker/daterangepicker.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/util-excel-service.js",
+      "wwwroot/js/reporte/reporte-tareo.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/reporte-tareo.min.css",
+    "inputFiles": [
+      "wwwroot/lib/bootstrap-select/css/bootstrap-select.min.css",
+      "wwwroot/lib/bootstrap-daterangepicker/daterangepicker.min.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/reporte/reporte-valorizacion.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/lib/bootstrap-daterangepicker/moment.min.js",
+      "wwwroot/lib/moment.js/locale/es.min.js",
+      "wwwroot/lib/bootstrap-daterangepicker/daterangepicker.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/util-excel-service.js",
+      "wwwroot/js/service/valorizacion-service.js",
+      "wwwroot/js/reporte/reporte-valorizacion.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/reporte-valorizacion.min.css",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.css",
+      "wwwroot/lib/bootstrap-select/css/bootstrap-select.min.css",
+      "wwwroot/lib/bootstrap-daterangepicker/daterangepicker.min.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/concepto/concepto-index.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables.net/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.js",
+      "wwwroot/js/datatables.net-spanish.js",
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/concepto-service.js",
+      "wwwroot/js/concepto/concepto-index.js"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/concepto/concepto-registro.min.js",
+    "inputFiles": [
+      "wwwroot/lib/bootstrap-select/js/bootstrap-select.min.js",
+      "wwwroot/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js",
+      "wwwroot/js/service/item-service.js",
+      "wwwroot/js/service/concepto-service.js",
+      "wwwroot/js/concepto/concepto-registro.js"
+    ]
+  }
+]

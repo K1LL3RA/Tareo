@@ -1,0 +1,49 @@
+﻿<environment names="Development">
+    <script src="~/js/cotizacion-cliente/cotizacion-cliente-registro-concepto.js"></script>
+</environment>
+<environment names="Production">
+    <script src="~/js/cotizacion-cliente/cotizacion-cliente-registro-concepto.min.js"></script>
+</environment>
+<div id="conceptoModal" tabindex="-1" role="dialog" aria-labelledby="titulo" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog" style="min-width:800px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="titulo" class="modal-title">Nuevo Concepto</h4>
+            </div>
+            <div class="modal-body">
+                <form id="frmConcepto" autocomplete="off">
+                    <div class="forms row">
+                        <div class="form-group col-md-6">
+                            <label for="CodConcepto" class="control-label">Concepto</label>
+                            <select id="CodConcepto" name="CodConcepto" data-val="true" required class="form-control" data-live-search="true">
+                            </select>
+                            <input type="hidden" id="KeyConcepto" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="CodTipoConcepto" class="control-label">Tipo Concepto</label>
+                            <select id="CodTipoConcepto" name="CodTipoConcepto" required class="form-control" data-live-search="true">
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="CodTipoPrecio" class="control-label">Tipo Precio</label>
+                            <select id="CodTipoPrecio" name="CodTipoPrecio" required class="form-control" data-live-search="true">
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label for="Precio" class="control-label">Precio</label>
+                            <input id="Precio" name="Precio" type="number" required class="form-control" />
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label for="CantidadMeses" class="control-label">Meses Servicio</label>
+                            <input id="CantidadMeses" name="CantidadMeses" type="number" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" data-dismiss="modal" class="btn-min-width btn btn-default"> Cerrar</button>
+                        <button type="submit" id="btnAceptarConcepto" class="btn-min-width btn btn-primary"> Agregar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

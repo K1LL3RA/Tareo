@@ -1,0 +1,114 @@
+﻿
+@{
+    ViewData["Title"] = "Valorizaciones";
+    string sesion = "";
+    if (TempData["sesion"] != null)
+        sesion = TempData["sesion"].ToString();
+}
+@section Scripts{
+    <environment names="Development">
+        <script src="~/lib/datatables.net/jquery.dataTables.min.js"></script>
+        <script src="~/lib/datatables.net-bs5/dataTables.bootstrap5.min.js"></script>
+        <script src="~/js/datatables.net-spanish.js"></script>
+        <script src="~/lib/bootstrap-select/js/bootstrap-select.min.js"></script>
+        <script src="~/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js"></script>
+        <script src="~/lib/bootstrap-daterangepicker/moment.min.js"></script>
+        <script src="~/lib/moment.js/locale/es.min.js"></script>
+        <script src="~/lib/bootstrap-daterangepicker/daterangepicker.min.js"></script>
+        <script src="~/js/service/item-service.js" asp-append-version="true"></script>
+        <script src="~/js/service/util-excel-service.js" asp-append-version="true"></script>
+        <script src="~/js/service/valorizacion-service.js" asp-append-version="true"></script>
+        <script src="~/js/reporte/reporte-valorizacion.js" asp-append-version="true"></script>
+    </environment>
+    <environment names="Production">
+        <script src="~/js/reporte/reporte-valorizacion.min.js" asp-append-version="true"></script>
+    </environment>
+    <script>
+        let sesionTmp = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(sesion));
+        var model = null;
+        if (sesionTmp != "")
+            model = JSON.parse(sesionTmp);
+    </script>
+}
+<environment names="Development">
+    <link href="~/lib/datatables.net-bs5/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap-daterangepicker/daterangepicker.min.css" rel="stylesheet" />
+</environment>
+<environment names="Production">
+    <link href="~/css/reporte-valorizacion.min.css" rel="stylesheet" asp-append-version="true" />
+</environment>
+<style>
+    .btn-generar-excel {
+        font-size: 12px;
+        padding: 0.2rem 0.5rem;
+    }
+</style>
+<div style="padding-top:10px;" id="divConenedor">
+    <div class="card">
+        <div class="card-body" style="padding-left: 15px; padding-right:15px;">
+            <form class="form" autocomplete="off" id="frmAccion">
+                <div class="row">
+                    <div class="form-group col-md-2 label-filtro"> Cliente:</div>
+                    <div class="form-group col-md-5">
+                        <select id="CodCliente" name="CodCliente" required data-val="true" class="form-control" data-live-search="true">
+                        </select>
+                    </div>
+                    <div class="form-group col-md-5"></div>
+                </div>
+                <div class="row dp-cliente" style="display:none;">
+                    <div class="form-group col-md-2 label-filtro"> Unidad:</div>
+                    <div class="form-group col-md-5">
+                        <select id="CodUnidadCliente" name="CodUnidadCliente" data-val="true" required class="form-control" data-live-search="true">
+                        </select>
+                    </div>
+                    <div class="form-group col-md-5"></div>
+                </div>
+                <div class="row dp-cliente dp-unidad" style="display:none;">
+                    <div class="form-group col-md-2 label-filtro"> Frente:</div>
+                    <div class="form-group col-md-5">
+                        <select id="CodFrenteCliente" name="CodFrenteCliente" data-val="true" required class="form-control" data-live-search="true">
+                        </select>
+                    </div>
+                    <div class="form-group col-md-5"></div>
+                </div>
+                <div class="row dp-cliente dp-unidad" style="display:none;">
+                    <div class="form-group col-md-2 label-filtro"> Cotización:</div>
+                    <div class="form-group col-md-5">
+                        <select id="CodCotizacionCliente" name="CodCotizacionCliente" data-val="true" required class="form-control" data-live-search="true">
+                        </select>
+                    </div>
+                    <div class="form-group col-md-5"></div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-2 label-filtro"> Periodo:</div>
+                    <div class="form-group col-md-5">
+                        <input type="text" id="Fechas" name="Fechas" required class="form-control" />
+                    </div>
+                    <div class="form-group col-md-5"><button type="button" id="btnBuscar" class="btn btn-primary btn-min-width"><i class="fas fa-search"></i> Buscar</button></div>
+                </div>
+            </form>
+            <hr />
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" style="width:100%;" id="tblValorizacion">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>N°</th>
+                            <th>Unidad</th>
+                            <th>Frente</th>
+                            <th>Cotización</th>
+                            <th>Periodo</th>
+                            <th>Fecha Inicio</th>
+                            <th>Fecha Término</th>
+                            <th>Monto Total</th>
+                            @*<th>Número Hes</th>*@
+                            <th>Número Factura</th>
+                            <th style="width:75px;max-width:75px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+﻿<environment names="Development">
+    <script src="~/js/tareo/tareo-index-concepto.js" asp-append-version="true"></script>
+    @*<script src="~/js/service/valorizacion-service.js" asp-append-version="true"></script>*@
+</environment>
+<environment names="Production">
+    <script src="~/js/tareo/tareo-index-concepto.min.js" asp-append-version="true"></script>
+</environment>
+<div id="conceptoModal" tabindex="-1" role="dialog" aria-labelledby="titulo" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog" style="">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="titulo" class="modal-title">Nuevo Concepto</h4>
+            </div>
+            <div class="modal-body">
+                <form id="frmConcepto">
+                    <div class="forms row">
+                        <div class="form-group col-md-4">
+                            <label for="Cantidad" class="control-label">Cantidad</label>
+                            <input id="Cantidad" required type="number" data-val="true" name="Cantidad" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="Precio" class="control-label">Precio Base</label>
+                            <input id="Precio" disabled type="number" data-val="true" name="Cantidad" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="MontoTotal" class="control-label">Precio Diario</label>
+                            <input id="MontoTotal" disabled type="text" data-val="true" name="Cantidad" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" data-dismiss="modal" class="btn-min-width btn btn-default"><i class="fas fa-times"></i> Cancelar</button>
+                        <button type="button" id="btnAceptarConcepto" class="btn-min-width btn btn-primary"><i class="fas fa-save"></i> Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

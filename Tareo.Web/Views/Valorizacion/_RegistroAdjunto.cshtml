@@ -1,0 +1,39 @@
+﻿<environment names="Development">
+    <script src="~/js/valorizacion/valorizacion-registro-adjunto.js" asp-append-version="true"></script>
+</environment>
+<environment names="Production">
+    <script src="~/js/valorizacion/valorizacion-registro-adjunto.min.js" asp-append-version="true"></script>
+</environment>
+<div id="adjuntoModal" tabindex="-1" role="dialog" aria-labelledby="titulo" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="titulo" class="modal-title">Nuevo de Adjunto</h4>
+            </div>
+            <div class="modal-body">
+                <form id="frmAdjunto">
+                    <div class="forms row">
+                        <div class="form-group col-md-12">
+                            <label class="control-label">Adjunto</label>
+                            <div style="display:flex;">
+                                <div class="custom-file">
+                                    <input type="file" id="FileAdjunto" class="custom-file-input" />
+                                    <label class="custom-file-label" for="Adjunto">Selecione archivo</label>
+                                </div>
+                                <a style="display:none; min-width: 130px; margin-left:10px;" id="lnkAdjunto" class="btn btn-primary" href="#" target="_blank" title="Descargar"><i class="fas fa-file"></i> Ver Adjunto</a>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="Descripcion" class="control-label">Descripción</label>
+                            <input id="Descripcion" data-val="true" name="Descripcion" required maxlength="150" class="form-control mayuscula" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" data-dismiss="modal" class="btn-min-width btn btn-default"> Cerrar</button>
+                        <button type="submit" id="btnAceptarAdjunto" class="btn-min-width btn btn-primary"> Agregar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

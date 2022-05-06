@@ -1,0 +1,76 @@
+﻿.estado {
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 20px;
+    background: #eee;
+    margin-right: 5px;
+    font-size: 12px;
+    /*font-weight: bold;*/
+    text-transform: capitalize;
+}
+
+.estado-1 {
+    background: #212529 !important;
+    color: #fff !important;
+}
+
+.estado-1-text {
+    color: #212529 !important;
+}
+
+.estado-2 {
+    background-color: #f8f9fa !important;
+    color: #343a40 !important;
+}
+
+.estado-2-text {
+    color: #f8f9fa !important;
+}
+
+.estado-3 {
+    background-color: #007bff !important;
+    color: #fff !important;
+}
+
+.estado-3-text {
+    color: #007bff !important;
+}
+
+.estado-4 {
+    background-color: #E67E22 !important;
+    color: #fff !important;
+}
+
+.estado-4-text {
+    color: #E67E22 !important;
+}
+
+.estado-5 {
+    background-color: #2980B9 !important;
+    color: #fff !important;
+}
+
+.estado-5-text {
+    color: #2980B9 !important;
+}
+
+.estado-6 {
+    background-color: #229954 !important;
+    color: #fff !important;
+}
+
+.estado-6-text {
+    color: #229954 !important;
+}
+
+.estado-7 {
+    background: #dc3545 !important;
+    color: #fff !important;
+}
+
+.estado-7-text {
+    color: #dc3545 !important;
+}
+.estado-8 {
+    background: #eee !important;
+}

@@ -1,0 +1,25 @@
+﻿
+@{
+    ViewData["Title"] = "Nuevo Cliente";
+}
+@section Scripts{
+    <environment names="Development">
+        <script src="~/lib/datatables.net/jquery.dataTables.min.js"></script>
+        <script src="~/lib/datatables.net-bs5/dataTables.bootstrap5.min.js"></script>
+        <script src="~/js/datatables.net-spanish.js"></script>
+        <script src="~/js/service/util-service.js" asp-append-version="true"></script>
+        <script src="~/js/service/cliente-service.js" asp-append-version="true"></script>
+        <script src="~/js/service/unidad-cliente-service.js" asp-append-version="true"></script>
+        <script src="~/js/cliente/cliente-registro.js" asp-append-version="true"></script>
+    </environment>
+    <environment names="Production">
+        <script src="~/js/cliente/cliente-registro.min.js" asp-append-version="true"></script>
+    </environment>
+}
+<div style="padding-top:10px;">
+    <div class="card">
+        <div class="card-body" style="padding-left:5px; padding-right:5px;">
+            <partial name="_Form" />
+        </div>
+    </div>
+</div>

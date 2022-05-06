@@ -1,0 +1,55 @@
+﻿@using Tareo.Web.Models
+@using Microsoft.AspNetCore.Http
+@using System.Text.Json;
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+@{
+    var sesion = HttpContextAccessor.HttpContext.Session.GetString(Tareo.Infrastructure.Constantes.VariablesSesion.USUARIO);
+    var menuSesion = HttpContextAccessor.HttpContext.Session.GetString(Tareo.Infrastructure.Constantes.VariablesSesion.MENU);
+    var usuario = JsonSerializer.Deserialize<UsuarioModel>(sesion);
+    var menu = JsonSerializer.Deserialize<IEnumerable<MenuModel>>(menuSesion);
+}
+<style>
+    .rounded-circle {
+        padding-top: 2px;
+        background: #000000;
+        color: #ffffff;
+        width: 50px;
+        height: 50px;
+        text-align: center;
+        font-size: 2.5rem;
+        vertical-align: middle;
+    }
+</style>
+<div class="sidebar-header d-flex align-items-center">
+    <div class="avatar"><h1 class="rounded-circle">@usuario.Nombres.Substring(0, 1)</h1></div>
+    <div class="title">
+        <h1 class="h4">@usuario.Nombres</h1>
+    </div>
+</div>
+<span class="heading text-black-50">Mis Opciones</span>
+<ul class="list-unstyled">
+    @foreach (var item in menu.Where(x => x.CodMenuPadre == null))
+    {
+        var subItem = menu.Where(m => m.CodMenuPadre == item.CodMenu).ToList();
+        if (subItem.Count > 0)
+        {
+            <li class="">
+                <a href="#menu_@item.CodMenu" aria-expanded="false" data-toggle="collapse" aria-controls="menu_@item.CodMenu"> <i class="@item.Icono"></i>@item.Titulo</a>
+                <ul id="menu_@item.CodMenu" class="collapse list-unstyled">
+                    @foreach (var isub in subItem)
+                    {
+                        <li class="active">
+                            <a id="@(isub.Contralador.ToLower() +isub.Accion.ToLower())" asp-action="@isub.Accion.ToLower()" asp-controller="@isub.Contralador.ToLower()"><i class="@isub.Icono"></i>@isub.Titulo</a>
+                        </li>
+                    }
+                </ul>
+            </li>
+        }
+        else
+        {
+            <li class="">
+                <a id="@(item.Contralador.ToLower() + item.Accion.ToLower())" asp-action="@item.Accion.ToLower()" asp-controller="@item.Contralador.ToLower()"><i class="@item.Icono"></i>@item.Titulo</a>
+            </li>
+        }
+    }
+</ul>

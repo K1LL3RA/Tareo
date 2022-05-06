@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup Label="Globals">
+    <SccProjectName>SAK</SccProjectName>
+    <SccProvider>SAK</SccProvider>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccLocalPath>SAK</SccLocalPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net5.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DocumentFormat.OpenXml" Version="2.13.1" />
+    <PackageReference Include="System.Drawing.Common" Version="5.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tareo.Business.Entities\Tareo.Business.Entities.csproj" />
+    <ProjectReference Include="..\Tareo.Business.Interfaces\Tareo.Business.Interfaces.csproj" />
+    <ProjectReference Include="..\Tareo.DataAccess.Interfaces\Tareo.DataAccess.Interfaces.csproj" />
+    <ProjectReference Include="..\Tareo.Infrastructure\Tareo.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

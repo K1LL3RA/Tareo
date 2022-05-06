@@ -1,0 +1,153 @@
+﻿@model Tareo.Web.Models.CotizacionCliente.CotizacionClienteViewModel
+<script>
+    var key = '@Model.Key';
+</script>
+<link href="~/lib/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
+<link href="~/lib/bootstrap-datepicker/css/bootstrap-datepicker3.min.css" rel="stylesheet" />
+<link href="~/lib/datatables.net-bs5/dataTables.bootstrap5.min.css" rel="stylesheet" />
+<link href="~/css/acordion.css" rel="stylesheet" />
+<form id="frmAccion" enctype="multipart/form-data" autocomplete="off">
+    <div class="forms row">
+        <div class="form-group col-md-4">
+            <label asp-for="CodCliente" class="control-label"></label>
+            <select asp-for="CodCliente" required class="form-control" data-live-search="true">
+            </select>
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="CodUnidadCliente" class="control-label"></label>
+            <select asp-for="CodUnidadCliente" required class="form-control" data-live-search="true">
+                <option value="">--Seleccione--</option>
+            </select>
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="CodFrenteCliente" class="control-label"></label>
+            <select asp-for="CodFrenteCliente" required class="form-control" data-live-search="true">
+                <option value="">--Seleccione--</option>
+            </select>
+        </div>
+        <div class="form-group col-md-6">
+            <label asp-for="Descripcion" class="control-label"></label>
+            <input asp-for="Descripcion" maxlength="150" required class="form-control mayuscula" />
+        </div>
+        <div class="form-group col-md-2">
+            <label asp-for="Numero" class="control-label"></label>
+            <input asp-for="Numero" maxlength="20" required class="form-control mayuscula" />
+        </div>
+        <div class="form-group col-md-2">
+            <label asp-for="CodMoneda" class="control-label"></label>
+            <select asp-for="CodMoneda" required class="form-control">
+            </select>
+        </div>
+        <div class="form-group col-md-2">
+            <label asp-for="MontoTotal" class="control-label"></label>
+            <input asp-for="MontoTotal" type="number" required class="form-control" />
+        </div>
+        <div class="form-group col-md-6">
+            <label class="control-label">Adjunto</label>
+            <div style="display:flex;">
+                <div class="custom-file">
+                    <input type="file" id="FileAdjunto" class="custom-file-input" />
+                    <label class="custom-file-label" for="Adjunto">Selecione archivo</label>
+                </div>
+                <a style="display:none; min-width: 130px; margin-left:10px;" id="lnkAdjunto" class="btn btn-primary" href="#" target="_blank" title="Descargar"><i class="fas fa-file"></i> Ver Adjunto</a>
+            </div>
+        </div>
+        <div class="form-group col-md-2">
+            <label asp-for="MontoUsado" class="control-label"></label>
+            <input asp-for="MontoUsado" type="number" disabled class="form-control" />
+        </div>
+        <div class="form-group col-md-2">
+            <label asp-for="MontoFacturado" class="control-label"></label>
+            <input asp-for="MontoFacturado" type="number" disabled class="form-control" />
+        </div>
+        <div class="form-group col-md-12 accordion" id="recurso">
+            <div class="card-header collapsed cab-accordion" data-toggle="collapse" data-target="#collapseRecurso" aria-expanded="true" aria-controls="collapseRecurso">
+                Recursos y Partidas
+            </div>
+            <div id="collapseRecurso" style="padding-left:0px; padding-right:0px;" class="card-body collapse det-accordion" aria-labelledby="headingOne" data-parent="#recurso">
+                <div class="forms row">
+                    <div class="form-group col-md-10">
+                        <div class="table-responsive" style="padding-top: 5px; padding-right:5px;">
+                            <table class="table table-bordered table-hover" id="tblCotizacionRecurso" style="width:100%;">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th>
+                                            Partida
+                                        </th>
+                                        <th>
+                                            Nombre
+                                        </th>
+                                        <th>
+                                            Cantidad (Meses)
+                                        </th>
+                                        <th>
+                                            Precio
+                                        </th>
+                                        <th>
+                                            Tipo Precio
+                                        </th>
+                                        <th style="max-width:60px; width:60px;">
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <button type="button" class="btn btn-primary btn-min-width" style="float:left;" id="btnNuevoRecurso"><i class="fas fa-plus"></i> Nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group col-md-12 accordion" id="concepto">
+            <div class="card-header collapsed cab-accordion" data-toggle="collapse" data-target="#collapseConcepto" aria-expanded="true" aria-controls="collapseConcepto">
+                Conceptos de Partidas
+            </div>
+            <div id="collapseConcepto" style="padding-left:0px; padding-right:0px;" class="card-body collapse det-accordion" aria-labelledby="headingOne" data-parent="#concepto">
+                <div class="forms row">
+                    <div class="form-group col-md-10">
+                        <div class="table-responsive" style="padding-top: 5px; padding-right:5px;">
+                            <table class="table table-bordered table-hover" id="tblCotizacionConcepto" style="width:100%;">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th>
+                                            Tipo Concepto
+                                        </th>
+                                        <th>
+                                            Concepto
+                                        </th>
+                                        <th>
+                                            Cantidad (Meses)
+                                        </th>
+                                        <th>
+                                            Precio
+                                        </th>
+                                        <th>
+                                            Tipo Precio
+                                        </th>
+                                        <th style="max-width:60px; width:60px;">
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <button type="button" class="btn btn-primary btn-min-width" style="float:left;" id="btnNuevoConcepto"><i class="fas fa-plus"></i> Nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="line"></div>
+        <div class="form-group col-md-12">
+            <div class="offset-sm-4 col-md-12">
+                <a class="btn btn-default btn-min-width" asp-action="index"><i class="fas fa-arrow-left"></i> Cancelar</a>
+                <button type="button" id="btnGuardar" class="btn btn-primary btn-min-width"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+</form>

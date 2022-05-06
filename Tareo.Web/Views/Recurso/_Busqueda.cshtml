@@ -1,0 +1,53 @@
+﻿<environment names="Development">
+    <script src="~/js/recurso/recurso-busqueda.js"></script>
+    <script src="~/js/service/recurso-service.js"></script>
+</environment>
+<environment names="Production">
+    <script src="~/js/recurso/recurso-busqueda.min.js"></script>
+</environment>
+<div id="busquedaRecursoModal" tabindex="-1" style="z-index: 1052;" role="dialog" aria-labelledby="titulo" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="titulo" class="modal-title">Busqueda de Recursos</h4>
+            </div>
+            <div class="modal-body">
+                <div class="clearfix">
+                    <div class="form-inline float-right" style="padding-top:6px;">
+                        <div class="form-group" style="padding-right:3px; max-width:350px;">
+                            <div class="input-group">
+                                <input type="text" id="FiltroRecurso" class="form-control" style="width:300px;" placeholder="Buscar por..." />
+                                <div class="input-group-append"><button id="btnBuscarRecurso" type="button" class="btn btn-primary"><i class="fas fa-search"></i></button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="forms row" style="padding-top:10px;">
+                    <div class="table-responsive">
+                        <table id="tblBusquedaRecurso" class="table table-bordered table-hover" width="100%">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>
+                                        Tipo
+                                    </th>
+                                    <th>
+                                        Nombres
+                                    </th>
+                                    <th>
+                                        Código OCA
+                                    </th>
+                                    <th>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn-min-width btn btn-default"> Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

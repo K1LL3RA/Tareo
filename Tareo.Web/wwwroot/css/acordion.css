@@ -1,0 +1,25 @@
+﻿.accordion .cab-accordion {
+    background: #f8f9fa;
+    border: 1px solid #ced4da;
+    cursor: pointer;
+}
+
+    .accordion .cab-accordion:hover {
+        background-color: #e2e6ea;
+    }
+
+.accordion .det-accordion {
+    padding-top: 10px;
+    border: 1px solid #ced4da;
+}
+
+.accordion .cab-accordion:after {
+    font-family: 'Font Awesome 5 Free';
+    content: "\f062";
+    float: right;
+}
+
+.accordion .cab-accordion.collapsed:after {
+    /* symbol for "collapsed" panels */
+    content: "\f063";
+}

@@ -1,0 +1,224 @@
+﻿@model Tareo.Web.Models.Valorizacion.ValorizacionViewModel
+<script>
+    var key = '@Model.Key';
+</script>
+<form id="frmAccion" enctype="multipart/form-data" autocomplete="off">
+    <div class="forms row">
+        <div class="form-group col-md-12">
+            <ul class="nav nav-tabs" style="margin-bottom:1rem;" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="generalTab" data-toggle="tab" href="#general" role="tab" aria-controls="general" aria-selected="true">Información General</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="tareoTab" data-toggle="tab" href="#tareo" role="tab" aria-controls="tareo" aria-selected="false">Tareos</a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="general" role="tabpanel" aria-labelledby="generalTab">
+                    <div class="forms row" style="margin-left:-15px; margin-right:-15px;margin-bottom: -0.6rem;">
+                        <div class="form-group col-md-3">
+                            <label asp-for="NumeroHes" class="control-label"></label>
+                            <input asp-for="NumeroHes" data-val="true" maxlength="20" class="form-control mayuscula" />
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label asp-for="NumeroFactura" class="control-label"></label>
+                            <input asp-for="NumeroFactura" data-val="true" maxlength="20" class="form-control mayuscula" />
+                        </div>
+                        <div class="form-group col-md-2">
+                            <label asp-for="Periodo" class="control-label"></label>
+                            <input asp-for="Periodo" data-val="true" maxlength="20" required class="form-control mayuscula" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label asp-for="CodCliente" class="control-label"></label>
+                            <select asp-for="CodCliente" disabled class="form-control" data-live-search="true">
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label asp-for="CodUnidadCliente" class="control-label"></label>
+                            <select asp-for="CodUnidadCliente" disabled class="form-control" data-live-search="true">
+                                <option value="">--Seleccione--</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label asp-for="CodFrenteCliente" class="control-label"></label>
+                            <select asp-for="CodFrenteCliente" disabled class="form-control" data-live-search="true">
+                                <option value="">--Seleccione--</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label asp-for="CodCotizacionCliente" class="control-label"></label>
+                            <select asp-for="CodCotizacionCliente" disabled class="form-control" data-live-search="true">
+                                <option value="">--Seleccione--</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label asp-for="FechaInicio" class="control-label"></label>
+                            <input asp-for="FechaInicio" type="text" disabled class="form-control" />
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label asp-for="FechaTermino" class="control-label"></label>
+                            <input asp-for="FechaTermino" type="text" disabled class="form-control" />
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label asp-for="MontoTotal" class="control-label"></label>
+                            <input asp-for="MontoTotal" type="text" disabled class="form-control" />
+                        </div>
+                        <div class="form-group col-md-12 accordion" id="adjuntoHes">
+                            <div class="card-header collapsed cab-accordion" data-toggle="collapse" data-target="#collapseAdjuntoHes" aria-expanded="true" aria-controls="collapseAdjuntoHes">
+                                Adjuntos HES
+                            </div>
+                            <div id="collapseAdjuntoHes" class="card-body collapse det-accordion" aria-labelledby="headingOne" data-parent="#adjuntoHes">
+                                <div class="forms row">
+                                    <div class="form-group col-md-10" style="padding-left: 0px; margin-bottom:0px;">
+                                        <div class="table-responsive" style="padding-top: 5px; padding-right:5px;">
+                                            <table class="table table-bordered table-hover" id="tblHes" style="width:100%;">
+                                                <thead class="thead-dark">
+                                                    <tr>
+                                                        <th>
+                                                            Descripción
+                                                        </th>
+                                                        <th>
+                                                            Adjunto
+                                                        </th>
+                                                        <th style="max-width:30px; width:30px;">
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-2" style="padding-left: 0px;padding-right:0px; padding-top: 5px; margin-bottom:0px;">
+                                        <button type="button" class="btn btn-primary btn-min-width" style="float:left;" id="btnNuevoAdjuntoHes"><i class="fas fa-plus"></i> Nuevo</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-12 accordion" id="adjuntoFactura">
+                            <div class="card-header collapsed cab-accordion" data-toggle="collapse" data-target="#collapseAdjuntoFactura" aria-expanded="true" aria-controls="collapseAdjuntoFactura">
+                                Adjuntos Facturas
+                            </div>
+                            <div id="collapseAdjuntoFactura" class="card-body collapse det-accordion" aria-labelledby="headingOne" data-parent="#adjuntoFactura">
+                                <div class="forms row">
+                                    <div class="form-group col-md-10" style="padding-left: 0px; margin-bottom:0px;">
+                                        <div class="table-responsive" style="padding-top: 5px; padding-right:5px;">
+                                            <table class="table table-bordered table-hover" id="tblFactura" style="width:100%;">
+                                                <thead class="thead-dark">
+                                                    <tr>
+                                                        <th>
+                                                            Descripción
+                                                        </th>
+                                                        <th>
+                                                            Adjunto
+                                                        </th>
+                                                        <th style="max-width:30px; width:30px;">
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-2" style="padding-left: 0px;padding-right:0px; padding-top: 5px; margin-bottom:0px;">
+                                        <button type="button" class="btn btn-primary btn-min-width" style="float:left;" id="btnNuevoAdjuntoFactura"><i class="fas fa-plus"></i> Nuevo</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tareo" role="tabpanel" aria-labelledby="tareoTab">
+                    <div class="forms row" style="margin-left:-15px; margin-right:-15px;margin-bottom: -0.6rem;">
+                        <div class="form-group col-md-12 accordion" id="recursos">
+                            <div class="card-header collapsed cab-accordion" data-toggle="collapse" data-target="#collapseRecursos" aria-expanded="true" aria-controls="collapseRecursos">
+                                Recursos y Partidas
+                            </div>
+                            <div id="collapseRecursos" class="card-body collapse det-accordion" aria-labelledby="headingOne" data-parent="#recursos">
+                                <div class="forms row">
+                                    <div class="form-group col-md-12" style="margin-bottom:0px; padding-left: 0px; padding-right:0px;">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered table-hover" id="tblRecurso" style="width:100%;">
+                                                <thead class="thead-dark">
+                                                    <tr>
+                                                        <th>
+                                                            Tipo
+                                                        </th>
+                                                        <th>
+                                                            Recurso
+                                                        </th>
+                                                        <th>
+                                                            Días Facturados
+                                                        </th>
+                                                        <th>
+                                                            Sub Total
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                                <tfoot style="font-weight: bold;">
+                                                    <tr>
+                                                        <td colspan="3" style="text-align:end;">Total</td>
+                                                        <td id="tdRecursoMontoTotal"></td>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-12 accordion" id="conceptos">
+                            <div class="card-header collapsed cab-accordion" data-toggle="collapse" data-target="#collapseConceptos" aria-expanded="true" aria-controls="collapseConceptos">
+                                Conceptos de Partidas
+                            </div>
+                            <div id="collapseConceptos" class="card-body collapse det-accordion" aria-labelledby="headingOne" data-parent="#conceptos">
+                                <div class="forms row">
+                                    <div class="form-group col-md-12" style=" margin-bottom:0px;padding-left: 0px; padding-right:0px;">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered table-hover" id="tblConcepto" style="width:100%;">
+                                                <thead class="thead-dark">
+                                                    <tr>
+                                                        <th>
+                                                            Tipo
+                                                        </th>
+                                                        <th>
+                                                            Concepto
+                                                        </th>
+                                                        <th>
+                                                            Cantidad
+                                                        </th>
+                                                        <th>
+                                                            Sub Total
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                </tbody>
+                                                <tfoot style="font-weight: bold;">
+                                                    <tr>
+                                                        <td colspan="3" style="text-align:end;">Total</td>
+                                                        <td id="tdConceptoMontoTotal"></td>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="line"></div>
+        <div class="form-group col-md-12">
+            <div class="offset-sm-4 col-md-12">
+                <a class="btn btn-default btn-min-width" asp-action="index"><i class="fas fa-arrow-left"></i> Cancelar</a>
+                <button type="button" id="btnGuardar" class="btn btn-primary btn-min-width"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+</form>

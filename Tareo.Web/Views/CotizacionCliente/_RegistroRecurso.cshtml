@@ -1,0 +1,52 @@
+﻿<environment names="Development">
+    <script src="~/js/service/cargo-recurso-service.js"></script>
+    <script src="~/js/cotizacion-cliente/cotizacion-cliente-registro-recurso.js"></script>
+</environment>
+<environment names="Production">
+    <script src="~/js/cotizacion-cliente/cotizacion-cliente-registro-recurso.min.js"></script>
+</environment>
+<div id="recursoModal" tabindex="-1" role="dialog" aria-labelledby="titulo" aria-hidden="true" class="modal fade text-left">
+    <div role="document" class="modal-dialog" style="min-width:800px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="titulo" class="modal-title">Nuevo Recurso</h4>
+            </div>
+            <div class="modal-body">
+                <form id="frmRecurso" autocomplete="off">
+                    <div class="forms row">
+                        <div class="form-group col-md-6">
+                            <label for="Nombres" class="control-label">Nombre Recurso</label>
+                            <div class="input-group">
+                                <input type="text" control="KeyRecurso" required data-val="true" placeholder="Buscar recurso..." class="form-control mayuscula" id="Nombres" name="Nombres">
+                                <div class="input-group-append"><button id="btnBuscarRecurso" type="button" control="Nombres" class="btn-buscar-recurso btn btn-primary" style="border-radius: 0 0.25rem 0.25rem 0;"><i class="fas fa-search"></i></button></div>
+                            </div>
+                            <input type="hidden" numero="" id="KeyRecurso" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="CodCargoRecurso" class="control-label">Partida</label>
+                            <select id="CodCargoRecurso" name="CodCargoRecurso" required class="form-control" data-live-search="true">
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="CodTipoPrecio" class="control-label">Tipo Precio</label>
+                            <select id="CodTipoPrecio" name="CodTipoPrecio" required class="form-control" data-live-search="true">
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label for="Precio" class="control-label">Precio</label>
+                            <input id="Precio" name="Precio" type="number" required class="form-control" />
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label for="CantidadMeses" class="control-label">Meses Servicio</label>
+                            <input id="CantidadMeses" name="CantidadMeses" type="number" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" data-dismiss="modal" class="btn-min-width btn btn-default"> Cerrar</button>
+                        <button type="submit" id="btnAceptarRecurso" class="btn-min-width btn btn-primary"> Agregar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

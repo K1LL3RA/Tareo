@@ -1,0 +1,23 @@
+﻿
+@{
+    ViewData["Title"] = "Edición de Concepto";
+}
+@section Scripts{
+    <environment names="Development">
+        <script src="~/lib/bootstrap-select/js/bootstrap-select.min.js"></script>
+        <script src="~/lib/bootstrap-select/js/i18n/defaults-es_ES.min.js"></script>
+        <script src="~/js/service/item-service.js" asp-append-version="true"></script>
+        <script src="~/js/service/concepto-service.js" asp-append-version="true"></script>
+        <script src="~/js/concepto/concepto-registro.js" asp-append-version="true"></script>
+    </environment>
+    <environment names="Production">
+        <script src="~/js/concepto/concepto-registro.min.js" asp-append-version="true"></script>
+    </environment>
+}
+<div style="padding-top:10px;">
+    <div class="card">
+        <div class="card-body" style="padding-left:5px; padding-right:5px;">
+            <partial name="_Form" />
+        </div>
+    </div>
+</div>

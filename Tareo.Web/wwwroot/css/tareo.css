@@ -1,0 +1,77 @@
+﻿.table-tareo th, .table-tareo td {
+    padding: 0.30rem;
+}
+.cell-selected {
+    border: 3px solid cyan !important;
+    opacity: 0.7;
+}
+
+.dropdown-menu-context {
+    padding: 0px;
+}
+
+.linea-menu-context {
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.dropdown-item {
+    font-size: 0.8rem;
+}
+
+.dropdown-menu > li:hover > .submenu {
+    display: block;
+}
+.submenu{
+    margin-left:0px !important;
+}
+.dropright .dropdown-toggle::after {
+    right: 10%;
+    top: 40%;
+    position: absolute;
+}
+.estado-min-width {
+    min-width: 90px;
+}
+
+.cell-tareo {
+    text-align: center;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+.cursor-default {
+    cursor: default;
+}
+
+.th-titulo-width {
+    min-width: 160px;
+    vertical-align: middle !important;
+    max-width: 250px;
+    /*width: 160px;*/
+}
+
+.valorizado {
+    text-shadow: 0px 0px 5px white;
+    font-size: 1rem;
+    top: 0;
+    right: 0;
+    padding: 2px;
+    color: #229954;
+    position: absolute;
+}
+
+.otro-gasto {
+    font-size: 0.6rem;
+    border-radius: 7px;
+    box-shadow: 0px 0px 5px white;
+    top: 2px;
+    left: 2px;
+    min-width: 15px;
+    position: absolute;
+}
+
+.seleccionable {
+    position: relative;
+}

@@ -1,0 +1,165 @@
+﻿.titulo {
+    text-transform: uppercase;
+    font-weight: 500;
+    color: #fff;
+}
+
+.buttonSesion {
+    background: none;
+    border-color: #ff4338;
+    float: right;
+}
+
+    .buttonSesion:hover {
+        background: #ff4338;
+        border-color: #ff4338;
+    }
+
+.divButtonSesion {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 0px !important;
+}
+
+.label {
+    color: #ff4338;
+    font-weight: 300;
+}
+.btn {
+    font-weight: 300;
+}
+.logo-oca {
+    width: 219px;
+}
+.logo-oca-header {
+    width: 140px;
+}
+.page {
+    overflow-x: hidden;
+}
+    .page .text-white {
+        color: #fff;
+    }
+.custom-page-login {
+    background-image: url(../img/OCARaura.png);
+    background-position: 0% 0%;
+    background-size: 100% 100%;
+}
+.row-login {
+    margin-right: 0px;
+}
+.rounded-circle {
+    padding-top: 2px;
+    background: #000000;
+    color: #ffffff;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    font-size: 2.5rem;
+    vertical-align: middle;
+}
+.sub-content-login {
+    min-height: 0px !important;
+}
+.content-login {
+    background: rgba(11, 51, 87, 0.6);
+    border-radius: 15px;
+    /*max-width:372px;*/
+}
+.login-page {
+    position: relative;
+}
+    .login-page::before {
+        content: '';
+        width: 100%;
+        height: 100%;
+        display: block;
+        z-index: -1;
+        background-size: cover;
+        -webkit-filter: blur(10px);
+        filter: blur(10px);
+        z-index: 1;
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+    .login-page .container {
+        min-height: 100vh;
+        z-index: 999;
+        padding: 20px;
+        position: relative;
+    }
+    .login-page .form-holder {
+        width: 100%;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-bottom: 50px;
+    }
+        .login-page .form-holder .info, .login-page .form-holder .form {
+            min-height: 70vh;
+            padding-top: 20px;
+            padding-bottom: 10px;
+            padding-left: 40px;
+            padding-right: 40px;
+            height: 100%;
+        }
+        .login-page .form-holder div[class*='col-'] {
+            padding: 0;
+        }
+        .login-page .form-holder .info {
+            background: #000;
+            color: #fff;
+        }
+            .login-page .form-holder .info h1 {
+                font-size: 2.5em;
+                font-weight: 600;
+            }
+            .login-page .form-holder .info p {
+                font-weight: 300;
+            }
+        .login-page .form-holder .form .form-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .login-page .form-holder .form .content {
+            width: 100%;
+        }
+        .login-page .form-holder .form form {
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-page .form-holder .form #login, .login-page .form-holder .form #register {
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        .login-page .form-holder .form a.forgot-pass, .login-page .form-holder .form a.signup {
+            font-size: 0.9em;
+            color: #85b4f2;
+        }
+        .login-page .form-holder .form small {
+            color: #aaa;
+        }
+        .login-page .form-holder .form .terms-conditions label {
+            cursor: pointer;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+    .login-page .copyrights {
+        width: 100%;
+        z-index: 999;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        color: #006683;
+    }
+
+@media (max-width: 991px) {
+    .login-page .info, .login-page .form {
+        min-height: auto !important;
+    }
+    .login-page .info {
+        padding-top: 100px !important;
+        padding-bottom: 100px !important;
+    }
+}
