@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Tareo.Infrastructure.Interfaces.Service;
@@ -48,6 +49,14 @@ namespace Tareo.Web
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
+            //Para migracion a Azure ini
+            var cultureInfo = (CultureInfo)CultureInfo.CurrentCulture.Clone();
+            cultureInfo.DateTimeFormat.ShortDatePattern = "dd/MM/yyyy";
+            //cultureInfo.NumberFormat.NumberDecimalSeparator = ".";
+            CultureInfo.DefaultThreadCurrentCulture = cultureInfo;
+            CultureInfo.DefaultThreadCurrentUICulture = cultureInfo;
+            //Para migracion a Azure fin
+
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();

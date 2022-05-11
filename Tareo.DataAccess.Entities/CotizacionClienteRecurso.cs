@@ -16,6 +16,7 @@ namespace Tareo.DataAccess.Entities
         public double Precio { get; set; }
         public bool Vigente { get; set; }
         public int? Cantidad_Meses { get; set; }
+        public string Observacion { get; set; }
         public DateTime? Fecha_Fin_Vigencia { get; set; }
         public Recurso Recurso { get; set; }
         public CotizacionCliente CotizacionCliente { get; set; }

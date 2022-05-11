@@ -16,6 +16,7 @@ namespace Tareo.Web.Models.FrenteClienteRecurso
         public double Precio { get; set; }
         public bool Vigente { get; set; }
         public int? CantidadMeses { get; set; }
+        public string Observacion { get; set; }
         public DateTime? FechaFinVigencia { get; set; }
     }
 }

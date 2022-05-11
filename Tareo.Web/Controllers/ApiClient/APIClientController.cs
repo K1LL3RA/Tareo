@@ -526,6 +526,7 @@ namespace Tareo.Web.Controllers.ApiClient
                                             select co;
                             contratos.ToList().ForEach(x => x.Key = cipherService.Encrypt(x.CodContratoCliente.ToString()));
                             //mantener ultimo filtro
+                            data.Respuesta.ToList().ForEach(x => x.Key = cipherService.Encrypt(x.CodContratoCliente.ToString()));
                             SetSesion<dynamic>(Constantes.VariablesSesion.CONTRATO_CLIENTE, new { codCliente, numeroContrato });
                             return JsonOk(data.Respuesta);
                         }

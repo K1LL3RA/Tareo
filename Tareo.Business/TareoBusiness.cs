@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -92,8 +93,12 @@ namespace Tareo.Business
             var response = new ResponseDTO<IEnumerable<TareoRecursoDTO>>();
             try
             {
-                var fechaDesde = DateTime.Parse(request.FechaDesde);
-                var fechaHasta = DateTime.Parse(request.FechaHasta);
+                //var fechaDesde = DateTime.Parse(request.FechaDesde);
+                //var fechaHasta = DateTime.Parse(request.FechaHasta);
+
+                var fechaDesde = DateTime.ParseExact(request.FechaDesde, "dd/MM/yyyy", CultureInfo.InvariantCulture); //DateTime.Parse(request.FechaDesde);
+                var fechaHasta = DateTime.ParseExact(request.FechaHasta, "dd/MM/yyyy", CultureInfo.InvariantCulture); //DateTime.Parse(request.FechaHasta);
+
                 var recursos = cotizacionClienteRecursoRepository.ListarPor(new CotizacionClienteRecurso { Cod_Cotizacion_Cliente = request.CodCotizacionCliente })
                     .Select(x => new TareoRecursoDTO { Posicion = x.CargoRecurso.Cargo_Recurso, CodRecurso = x.Cod_Recurso, Nombres = x.Recurso.Nombres }).ToList();
                 var tareos = tareoRepository.ListarPor(new DataAccess.Entities.Tareo { Cod_Cotizacion_Cliente = request.CodCotizacionCliente });

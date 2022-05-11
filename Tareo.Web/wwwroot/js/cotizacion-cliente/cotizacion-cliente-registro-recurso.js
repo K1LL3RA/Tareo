@@ -10,6 +10,7 @@ class RegistroRecursoModal {
         this.codCargoRecurso = $("#CodCargoRecurso");
         this.codTipoPrecio = $("#frmRecurso #CodTipoPrecio");
         this.cantidadMeses = $("#frmRecurso #CantidadMeses");
+        this.observacion = $("#frmRecurso #Observacion");
         this.precio = $("#frmRecurso #Precio");
         this.titulo = $("#recursoModal #titulo");
         this.btnAceptar = $("#btnAceptarRecurso");
@@ -35,6 +36,7 @@ class RegistroRecursoModal {
             this.nombres.val(data.nombres);
             this.precio.val(data.precio);
             this.cantidadMeses.val(data.cantidadMeses);
+            this.observacion.val(data.observacion);
             this.keyRecurso.val(data.keyRecurso).attr("numero", data.codRecurso).attr("tipo", data.codTipoRecurso);
             if (!esInicio) {
                 this.codTipoPrecio.selectpicker("val", data.codTipoPrecio);
@@ -96,6 +98,7 @@ class RegistroRecursoModal {
                 this.model.tipoPrecio = this.codTipoPrecio.find("option:selected").text();
                 this.model.precio = this.precio.val();
                 this.model.cantidadMeses = this.cantidadMeses.val();
+                this.model.observacion = this.observacion.val();
                 this.model.codRecurso = parseInt(this.keyRecurso.attr("numero"));
                 this.model.codTipoRecurso = parseInt(this.keyRecurso.attr("tipo"));
                 this.model.vigente = true;
@@ -118,11 +121,21 @@ class RegistroRecursoModal {
                     this.busquedaRecursoModal.configurarVentana(control.val().toUpperCase(), (data) => {
                         //validamos si esta asignado a un frente vigente
                         cotizacionClienteRecursoService.listarAsignados({ keyRecurso: data.key, vigente: true }, (response) => {
-                            if (response.length === 0) {
-                                control.val(data.nombres);
-                                this.listarCargosRecurso(data.codTipoRecurso);
-                                $(`#${control.attr("control")}`).val(data.key).attr("numero", data.codRecurso).attr("tipo", data.codTipoRecurso);
-                            } else {
+                            
+                            //Restringir la asignacion de un recurso a una sola cotizacion
+                            //if (response.length === 0) {
+                            //    control.val(data.nombres);
+                            //    this.listarCargosRecurso(data.codTipoRecurso);
+                            //    $(`#${control.attr("control")}`).val(data.key).attr("numero", data.codRecurso).attr("tipo", data.codTipoRecurso);
+                            //} else {
+                            //    MessageBox.alert(`El recurso <b>${data.nombres}</b> ya está asignado a la cotización <b>${response[0].numero} - ${response[0].descripcion}</b> del cliente <b>${response[0].razonSocial}</b>.`);
+                            //}
+
+                            //Permitir asignar un recurso a más de una cotizacion
+                            control.val(data.nombres);
+                            this.listarCargosRecurso(data.codTipoRecurso);
+                            $(`#${control.attr("control")}`).val(data.key).attr("numero", data.codRecurso).attr("tipo", data.codTipoRecurso);
+                            if (response.length > 0) {
                                 MessageBox.alert(`El recurso <b>${data.nombres}</b> ya está asignado a la cotización <b>${response[0].numero} - ${response[0].descripcion}</b> del cliente <b>${response[0].razonSocial}</b>.`);
                             }
                         });

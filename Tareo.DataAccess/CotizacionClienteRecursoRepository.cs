@@ -54,6 +54,7 @@ namespace Tareo.DataAccess
                                 Cod_Cargo_Recurso = DataAccessHelper.ToInt32(odr["Cod_Cargo_Recurso"]),
                                 Cod_Tipo_Precio = DataAccessHelper.ToInt32(odr["Cod_Tipo_Precio"]),
                                 Cantidad_Meses = DataAccessHelper.ToInt32Null(odr["Cantidad_Meses"]),
+                                Observacion = odr["Observacion"].ToString(),
                                 Precio = DataAccessHelper.ToDouble(odr["Precio"]),
                                 Vigente = DataAccessHelper.ToBool(odr["Vigente"]),
                                 Fecha_Fin_Vigencia = DataAccessHelper.ToDateTimeNull(odr["Fecha_Fin_Vigencia"]),
@@ -144,6 +145,7 @@ namespace Tareo.DataAccess
                 cmd.Parameters.Add("cod_tipo_precio", SqlDbType.Int).Value = entity.Cod_Tipo_Precio;
                 cmd.Parameters.Add("precio", SqlDbType.Money).Value = entity.Precio;
                 cmd.Parameters.Add("cantidad_meses", SqlDbType.Int).Value = entity.Cantidad_Meses;
+                cmd.Parameters.Add("observacion", SqlDbType.VarChar).Value = entity.Observacion;
                 cmd.Parameters.Add("vigente", SqlDbType.Bit).Value = entity.Vigente;
                 cmd.Parameters.Add("fecha_fin_vigencia", SqlDbType.Date).Value = entity.Fecha_Fin_Vigencia;
                 cmd.Parameters.Add("usuario", SqlDbType.VarChar).Value = entity.Usuario_Creacion ?? entity.Usuario_Modificacion;
