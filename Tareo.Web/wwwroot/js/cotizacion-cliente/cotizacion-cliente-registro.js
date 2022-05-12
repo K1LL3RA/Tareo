@@ -288,6 +288,7 @@
                 { data: "cantidadMeses" },
                 { data: null, render: (data, type, row) => `${codMoneda.val()} ${Convert.toMoney(row.precio)}` },
                 { data: "tipoPrecio" },
+                { data: "observacion" },
                 {
                     className: 'td-accion',
                     orderable: false,
