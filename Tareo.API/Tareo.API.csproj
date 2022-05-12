@@ -21,6 +21,12 @@
     <ProjectReference Include="..\Tareo.DataAccess\Tareo.DataAccess.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="img\logo-excel-oca.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
   <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>
 
 </Project>

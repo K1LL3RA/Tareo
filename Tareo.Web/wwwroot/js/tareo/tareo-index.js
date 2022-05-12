@@ -271,6 +271,11 @@
         request.codCotizacionCliente = codCotizacionCliente.val();
         request.fechaDesde = fechaDesde.format("DD/MM/YYYY");
         request.fechaHasta = fechaHasta.format("DD/MM/YYYY");
+
+        //Nombre del dia
+        /*const nombreDia = [ 'domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', ];*/
+        const nombreDia = ['D', 'L', 'M', 'X', 'J', 'V', 'S',];
+
         tareoService.listar(request, (response) => {
             if (response.length > 0) {
                 let meses = [...new Set(response[0].tareos.map(item => item.fecha.substr(0, 7)))];
@@ -281,7 +286,9 @@
                 });
                 thead += `</tr><tr>`;
                 response[0].tareos.forEach(x => {
-                    thead += `<th class="text-center" style="min-width:40px;">${x.fecha.substr(8, 2)}</th>`;
+                    /*thead += `<th class="text-center" style="min-width:40px;">${x.fecha.substr(8, 2)}</th>`;*/
+                    //Agregar nombre del dia 
+                    thead += `<th class="text-center" style="min-width:40px;">${nombreDia[new Date(x.fecha).getDay()]} <br/> ${x.fecha.substr(8, 2)}</th>`;
                 });
                 thead += '</tr>';
                 let tbody = '';
