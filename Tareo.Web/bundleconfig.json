@@ -263,9 +263,15 @@
   {
     "outputFileName": "wwwroot/css/valorizacion-registro.min.css",
     "inputFiles": [
+      "wwwroot/css/acordion.css",
       "wwwroot/lib/datatables.net-bs5/dataTables.bootstrap5.min.css",
-      "wwwroot/lib/bootstrap-select/css/bootstrap-select.min.css",
-      "wwwroot/css/acordion.css"
+      "wwwroot/lib/bootstrap-select/css/bootstrap-select.min.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/valorizacion/valorizacion-registro-adjunto.min.js",
+    "inputFiles": [
+      "wwwroot/js/valorizacion/valorizacion-registro-adjunto.js"
     ]
   },
   {

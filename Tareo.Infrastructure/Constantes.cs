@@ -58,6 +58,7 @@ namespace Tareo.Infrastructure
         {
             public const int DIARIO = 1;
             public const int MENSUAL = 2;
+            public const int UNITARIO = 3;
         }
         public struct TipoConcepto
         {

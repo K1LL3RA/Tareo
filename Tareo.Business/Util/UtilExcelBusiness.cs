@@ -460,7 +460,7 @@ namespace Tareo.Business.Util
                     row = new Row { RowIndex = rowIndex, Height = 35, CustomHeight = true };
                     row.Append(new Cell { StyleIndex = (uint)EstiloCelda.Contenido1, DataType = CellValues.String, CellReference = $"B{rowIndex}", CellValue = new CellValue("REPRESENTANTE") });
                     CombinarCeldas(merge, row, rowIndex, 2, "B", (uint)EstiloCelda.Contenido1);
-                    row.Append(new Cell { StyleIndex = (uint)EstiloCelda.Contenido1, DataType = CellValues.String, CellReference = $"D{rowIndex}", CellValue = new CellValue("ALBERTO HUARINGA") });
+                    row.Append(new Cell { StyleIndex = (uint)EstiloCelda.Contenido1, DataType = CellValues.String, CellReference = $"D{rowIndex}", CellValue = new CellValue("MILAGROS GUERRA") });
                     CombinarCeldas(merge, row, rowIndex, 3, "D", (uint)EstiloCelda.Contenido1);
                     row.Append(new Cell { StyleIndex = (uint)EstiloCelda.Contenido1, DataType = CellValues.String, CellReference = $"G{rowIndex}", CellValue = new CellValue("FIRMA") });
                     CombinarCeldas(merge, row, rowIndex, 2, "G", (uint)EstiloCelda.Contenido1);

@@ -393,7 +393,7 @@ namespace Tareo.Business
                 //se busca en la bd para prevenir edicion modo dev en el navegador
                 if (tareosLocal.Single(dbt => dbt.Cod_Tareo == t.CodTareo).Facturable)
                 {
-                    t.MontoTotal = recurso.Precio / (recurso.Cod_Tipo_Precio == Constantes.TipoPrecio.DIARIO ? 1 : diasMes);
+                    t.MontoTotal = recurso.Precio / (recurso.Cod_Tipo_Precio == Constantes.TipoPrecio.DIARIO || recurso.Cod_Tipo_Precio == Constantes.TipoPrecio.UNITARIO ? 1 : diasMes);
                     montoTareo += t.MontoTotal.Value;
                     diasFacturables++;
                 }
@@ -407,7 +407,7 @@ namespace Tareo.Business
                         Cantidad = cm.Cantidad,
                         CodCotizacionCliente = cm.Cod_Cotizacion_Cliente,
                         CodTareo = cm.Cod_Tareo,
-                        MontoTotal = cm.Cantidad * precio.Precio / (precio.Cod_Tipo_Precio == null || precio.Cod_Tipo_Precio == Constantes.TipoPrecio.DIARIO ? 1 : diasMes)
+                        MontoTotal = cm.Cantidad * precio.Precio / (precio.Cod_Tipo_Precio == null || precio.Cod_Tipo_Precio == Constantes.TipoPrecio.DIARIO || precio.Cod_Tipo_Precio == Constantes.TipoPrecio.UNITARIO ? 1 : diasMes)
                     };
                     montoConceptoManual += conceptoTareo.MontoTotal.Value;
                     conceptosCotizacion.Add(conceptoTareo);
@@ -420,7 +420,7 @@ namespace Tareo.Business
                         Cantidad = 1,
                         CodTareo = t.CodTareo,
                         CodConcepto = x.Cod_Concepto,
-                        MontoTotal = x.Precio / (x.Cod_Tipo_Precio == Constantes.TipoPrecio.DIARIO ? 1 : diasMes)
+                        MontoTotal = x.Precio / (x.Cod_Tipo_Precio == Constantes.TipoPrecio.DIARIO || x.Cod_Tipo_Precio == Constantes.TipoPrecio.UNITARIO ? 1 : diasMes)
                     };
                     montoConceptoTareo += conceptoTareo.MontoTotal.Value;
                     conceptosCotizacion.Add(conceptoTareo);
