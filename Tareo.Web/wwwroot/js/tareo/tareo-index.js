@@ -53,10 +53,10 @@
     //Fin: Inicio
     //Ini: Eventos
     codCliente.on("change", (e) => {
-        //$(".dp-cliente").hide(); -->
+        $(".dp-cliente").hide();
         if (e.currentTarget.value === "") {
             codUnidadCliente.empty();
-            codUnidadCliente.selectpicker("refresh").trigger('change'); //-->
+            //codUnidadCliente.selectpicker("refresh").trigger('change');
         } else {
             itemService.listar(TipoItemEnum.UnidadCliente, e.currentTarget.value, (response) => {
                 let item = itemInit;
@@ -65,21 +65,18 @@
                 });
                 codUnidadCliente.empty().append(item);
 
-                if (response.length == 1) //-->
-                    codUnidadCliente.val(response[0].codigo).trigger('change'); //-->
-
                 if (model !== null)
                     codUnidadCliente.val(model.codUnidadCliente);
                 codUnidadCliente.selectpicker("refresh");
-                //codUnidadCliente.closest(".dp-cliente").show(); -->
+                codUnidadCliente.closest(".dp-cliente").show();
             }, false);
         }
     });
     codUnidadCliente.on("change", (e) => {
-        //$(".dp-unidad").hide(); -->
+        $(".dp-unidad").hide();
         if (e.currentTarget.value === "") {
             codFrenteCliente.empty();
-            codFrenteCliente.selectpicker("refresh").trigger('change'); //-->
+            //codFrenteCliente.selectpicker("refresh").trigger('change');
         } else {
             itemService.listar(TipoItemEnum.FrenteCliente, `|${e.currentTarget.value}`, (response) => {
                 let item = itemInit;
@@ -88,22 +85,19 @@
                 });
                 codFrenteCliente.empty().append(item);
 
-                if (response.length == 1) //-->
-                    codFrenteCliente.val(response[0].codigo).trigger('change');
-
                 if (model !== null)
                     codFrenteCliente.val(model.codFrenteCliente);
                 codFrenteCliente.selectpicker("refresh");
-                //codFrenteCliente.closest(".dp-cliente").show(); -->
+                codFrenteCliente.closest(".dp-cliente").show();
             }, false);
         }
     });
     codFrenteCliente.on("change", (e) => {
         if (e.currentTarget.value === "") {
             codCotizacionCliente.empty();
-            //codCotizacionCliente.closest(".dp-cliente").hide(); -->
+            codCotizacionCliente.closest(".dp-cliente").hide();
             //codFrenteCliente.selectpicker("refresh");
-            codCotizacionCliente.selectpicker("refresh").trigger('change'); //-->
+            //codCotizacionCliente.selectpicker("refresh").trigger('change');
         } else {
             itemService.listar(TipoItemEnum.CotizacionCliente, e.currentTarget.value, (response) => {
                 let item = itemInit;
@@ -112,13 +106,10 @@
                 });
                 codCotizacionCliente.empty().append(item);
 
-                if (response.length == 1) //-->
-                    codCotizacionCliente.val(response[0].codigo).trigger('change');
-
                 if (model !== null)
                     codCotizacionCliente.val(model.codCotizacionCliente);
                 codCotizacionCliente.selectpicker("refresh");
-                //codCotizacionCliente.closest(".dp-cliente").show(); -->
+                codCotizacionCliente.closest(".dp-cliente").show();
             }, false);
         }
     });

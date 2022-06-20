@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Tareo.Business.Entities.Valorizacion
 {
@@ -18,5 +14,6 @@ namespace Tareo.Business.Entities.Valorizacion
         public double MontoTotal { get; set; }
         public string NumeroHes { get; set; }
         public string NumeroFactura { get; set; }
+        public double Utilidad { get; set; }
     }
 }

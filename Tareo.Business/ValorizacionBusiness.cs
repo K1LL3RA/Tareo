@@ -108,6 +108,9 @@ namespace Tareo.Business
                 var conceptosTareo = cotizacionClienteConceptoRepository.ListarPor(new CotizacionClienteConcepto { Cod_Cotizacion_Cliente = request.CodCotizacionCliente }).Where(x=> x.Vigente);
                 var tiposCambio = tipoCambioRepository.ListarPor(new TipoCambio { Vigente = true });
                 var inconsistencias = ValidarIncosistencias(request.Tareos, tareosLocal);
+
+                double montoBaseUtilidad = 0;
+
                 if (!inconsistencias.Any())
                 {
                     //calculamos el monto total
@@ -121,6 +124,8 @@ namespace Tareo.Business
                         diasValorizados = valorizacion.DiasValorizados;
                         request.MontoTotal += valorizacion.MontoTareo + valorizacion.MontoConceptoTareo + valorizacion.MontoConceptoManual;
                         request.CodMoneda = valorizacion.CodMoneda;
+
+                        montoBaseUtilidad += valorizacion.MontoTareo + valorizacion.MontoConceptoTareo + valorizacion.MontoConceptoManual;
                     });
                     //conceptos de valorizacion
                     if (request.Conceptos != null)
@@ -144,7 +149,12 @@ namespace Tareo.Business
                         var contrato = contratoClienteRepository.ObtenerPorId(frenteClienteRepository.ObtenerPorId(cotizacion.Cod_Frente_Cliente).Cod_Contrato_Cliente);
                         request.CodCentroCosto = contrato.Cod_Centro_Costo;
                         var transaccion = valorizacionRepository.BeginTransaction();
+                        
+                        //Calcular utilidad
+                        request.Utilidad = montoBaseUtilidad * 0.155;
+
                         var codValorizacion = valorizacionRepository.Agregar(BusinessHelper.MapEntity<ValorizacionDTO, Valorizacion>(request));
+
                         //conceptos de valorizacion
                         if(request.Conceptos != null)
                         {

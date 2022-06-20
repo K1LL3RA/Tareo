@@ -161,6 +161,7 @@ namespace Tareo.DataAccess
                 cmd.Parameters.Add("fecha_termino", SqlDbType.Date).Value = entity.Fecha_Termino;
                 cmd.Parameters.Add("cod_moneda", SqlDbType.Char).Value = entity.Cod_Moneda;
                 cmd.Parameters.Add("monto_total", SqlDbType.Money).Value = entity.Monto_Total;
+                cmd.Parameters.Add("utilidad", SqlDbType.Money).Value = entity.Utilidad;
                 cmd.Parameters.Add("numero_hes", SqlDbType.VarChar).Value = entity.Numero_Hes;
                 cmd.Parameters.Add("numero_factura", SqlDbType.VarChar).Value = entity.Numero_Factura;
                 cmd.Parameters.Add("usuario", SqlDbType.VarChar).Value = entity.Usuario_Creacion ?? entity.Usuario_Modificacion;

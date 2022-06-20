@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Tareo.DataAccess.Entities.Base;
 
 namespace Tareo.DataAccess.Entities
@@ -20,5 +16,6 @@ namespace Tareo.DataAccess.Entities
         public string Numero_Hes { get; set; }
         public string Numero_Factura { get; set; }
         public CotizacionCliente CotizacionCliente { get; set; }
+        public double Utilidad { get; set; }
     }
 }
