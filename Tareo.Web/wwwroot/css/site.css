@@ -197,6 +197,13 @@ body {
     padding: 0.60rem;
 }
 
+.table .thead-dark th,
+.thead-dark th {
+    background-color: #003366 !important;
+    color: #ffffff !important;
+    border-color: #004080 !important;
+}
+
 .input-daterange {
     height: 38px;
 }

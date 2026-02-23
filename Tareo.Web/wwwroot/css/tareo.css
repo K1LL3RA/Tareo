@@ -1,6 +1,12 @@
 ﻿.table-tareo th, .table-tareo td {
     padding: 0.30rem;
 }
+
+.table-tareo .thead-dark th,
+.table-tareo thead th {
+    background-color: #003366 !important;
+    color: #ffffff;
+}
 .cell-selected {
     border: 3px solid cyan !important;
     opacity: 0.7;

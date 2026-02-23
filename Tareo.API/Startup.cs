@@ -108,7 +108,7 @@ namespace Tareo.API
                 app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Tareo.API v1"));
             }
 
-            app.UseHttpsRedirection();
+            //app.UseHttpsRedirection(); // Disabled: running over HTTP in dev environment
 
             app.UseRouting();
 
