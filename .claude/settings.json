@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl:*)",
+      "Bash(taskkill:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(wmic process where \"ProcessId=27340\" get ProcessId,Name,CommandLine:*)",
+      "Bash(dotnet build:*)",
+      "Bash(cmd /c \"taskkill /F /PID 27340\")",
+      "Bash(powershell -Command \"Stop-Process -Id 27340 -Force -ErrorAction SilentlyContinue; Start-Sleep 2; netstat -ano | Select-String '':36454''\")",
+      "Bash(echo:*)",
+      "Bash(powershell -Command:*)",
+      "Bash(wmic:*)",
+      "Bash(sqlcmd:*)",
+      "Bash(git config:*)",
+      "Bash(git remote add:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(grep:*)"
+    ],
+    "additionalDirectories": [
+      "d:\\tareos - copia\\Tareo.Web\\wwwroot\\css"
+    ]
+  }
+}
