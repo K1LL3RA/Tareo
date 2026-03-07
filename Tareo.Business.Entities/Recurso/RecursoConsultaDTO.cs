@@ -10,6 +10,7 @@ namespace Tareo.Business.Entities.Recurso
     {
         public int CodTipoRecurso { get; set; }
         public string Nombres { get; set; }
+        public string Usuario { get; set; }
     }
     public class RecursoSimpleDTO: RecursoBaseDTO
     {

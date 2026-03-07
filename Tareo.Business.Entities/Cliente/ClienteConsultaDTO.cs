@@ -10,5 +10,6 @@ namespace Tareo.Business.Entities.Cliente
     {
         public string RazonSocial { get; set; }
         public string Ruc { get; set; }
+        public string Usuario { get; set; }
     }
 }

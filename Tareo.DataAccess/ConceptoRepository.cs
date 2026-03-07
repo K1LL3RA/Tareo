@@ -43,6 +43,7 @@ namespace Tareo.DataAccess
                 using (var cmd = new SqlCommand("Sp_Sel_Concepto", cnn))
                 {
                     cmd.Parameters.Add("concepto", SqlDbType.VarChar).Value = entity.CONCEPTO;
+                    cmd.Parameters.Add("usuario", SqlDbType.VarChar).Value = (object)entity.Usuario_Creacion ?? DBNull.Value;
                     using (IDataReader odr = ExecuteReader(cmd))
                     {
                         while (odr.Read())

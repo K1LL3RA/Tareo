@@ -28,6 +28,9 @@
         if (sesionTmp != "")
             model = JSON.parse(sesionTmp);
     </script>
+    <script>
+        $(document).ready(function () { TourGuide.autoIniciar('valorizacion'); });
+    </script>
 }
 <environment names="Development">
     <link href="~/lib/datatables.net-bs5/dataTables.bootstrap5.min.css" rel="stylesheet" />
@@ -38,6 +41,11 @@
     <link href="~/css/valorizacion.min.css" rel="stylesheet" asp-append-version="true" />
 </environment>
 <div style="padding-top:10px;" id="divConenedor">
+    <div class="d-flex justify-content-end mb-2">
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="TourGuide.iniciarValorizacion()">
+            <i class="fas fa-question-circle"></i> Guia de uso
+        </button>
+    </div>
     <div class="card">
         <div class="card-body" style="padding-left: 15px; padding-right:15px;">
             <div class="form">

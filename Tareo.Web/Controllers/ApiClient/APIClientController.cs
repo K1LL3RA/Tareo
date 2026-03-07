@@ -367,7 +367,7 @@ namespace Tareo.Web.Controllers.ApiClient
             {
                 using (var httpClient = new HttpClient())
                 {
-                    using (var response = await httpClient.GetAsync($"{Constantes.UrlServicios.API_TAREO}/v1/Cliente?Ruc={HttpUtility.UrlEncode(ruc)}&RazonSocial={HttpUtility.UrlEncode(razonSocial)}"))
+                    using (var response = await httpClient.GetAsync($"{Constantes.UrlServicios.API_TAREO}/v1/Cliente?Ruc={HttpUtility.UrlEncode(ruc)}&RazonSocial={HttpUtility.UrlEncode(razonSocial)}&Usuario={GetCurrentUserLogin()}"))
                     {
                         var data = JsonSerializer.Deserialize<APIMessage<IEnumerable<ClienteModel>>>(await response.Content.ReadAsStringAsync(), new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
                         if (data.Header.Codigo.Equals(HeaderEnum.Correcto.ToString()))
@@ -661,7 +661,7 @@ namespace Tareo.Web.Controllers.ApiClient
             {
                 using (var httpClient = new HttpClient())
                 {
-                    using (var response = await httpClient.GetAsync($"{Constantes.UrlServicios.API_TAREO}/v1/Recurso?CodTipoRecurso={codTipoRecurso ?? 0}&Nombres={HttpUtility.UrlEncode(nombres)}"))
+                    using (var response = await httpClient.GetAsync($"{Constantes.UrlServicios.API_TAREO}/v1/Recurso?CodTipoRecurso={codTipoRecurso ?? 0}&Nombres={HttpUtility.UrlEncode(nombres)}&Usuario={GetCurrentUserLogin()}"))
                     {
                         var data = JsonSerializer.Deserialize<APIMessage<IEnumerable<RecursoIndexViewModel>>>(await response.Content.ReadAsStringAsync(), new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
                         if (data.Header.Codigo.Equals(HeaderEnum.Correcto.ToString()))
@@ -988,6 +988,31 @@ namespace Tareo.Web.Controllers.ApiClient
             }
         }
         [HttpGet]
+        public async Task<IActionResult> ListarCotizacionDashboard()
+        {
+            try
+            {
+                using (var httpClient = new HttpClient())
+                {
+                    using (var response = await httpClient.GetAsync($"{Constantes.UrlServicios.API_TAREO}/v1/CotizacionCliente?CodCliente=0&CodUnidadCliente=0&CodContratoCliente=0&CodFrenteCliente=0&Descripcion=&Usuario={GetCurrentUserLogin()}"))
+                    {
+                        var data = JsonSerializer.Deserialize<APIMessage<IEnumerable<CotizacionClienteIndexViewModel>>>(await response.Content.ReadAsStringAsync(), new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                        if (data.Header.Codigo.Equals(HeaderEnum.Correcto.ToString()))
+                        {
+                            data.Respuesta.ToList().ForEach(x => x.Key = cipherService.Encrypt(x.CodCotizacionCliente.ToString()));
+                            return JsonOk(data.Respuesta);
+                        }
+                        else
+                            return JsonError(data.Header.Descripcion);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                return JsonError(ex.Message);
+            }
+        }
+        [HttpGet]
         public async Task<IActionResult> ObtenerCotizacionClientePorId(string id)
         {
             try
@@ -1268,7 +1293,7 @@ namespace Tareo.Web.Controllers.ApiClient
             {
                 using (var httpClient = new HttpClient())
                 {
-                    using (var response = await httpClient.GetAsync($"{Constantes.UrlServicios.API_TAREO}/v1/Concepto?Concepto={HttpUtility.UrlEncode(concepto)}"))
+                    using (var response = await httpClient.GetAsync($"{Constantes.UrlServicios.API_TAREO}/v1/Concepto?Concepto={HttpUtility.UrlEncode(concepto)}&Usuario={GetCurrentUserLogin()}"))
                     {
                         var data = JsonSerializer.Deserialize<APIMessage<IEnumerable<ConceptoIndexViewModel>>>(await response.Content.ReadAsStringAsync(), new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
                         if (data.Header.Codigo.Equals(HeaderEnum.Correcto.ToString()))

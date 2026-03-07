@@ -26,10 +26,18 @@
             model = JSON.parse(sesionTmp);
         $(".dp-cliente").hide();
     </script>
+    <script>
+        $(document).ready(function () { TourGuide.autoIniciar('cotizacion'); });
+    </script>
 }
 <link href="~/lib/datatables.net-bs5/dataTables.bootstrap5.min.css" rel="stylesheet" />
 <link href="~/lib/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
 <div style="padding-top:10px;" id="divContenedor">
+    <div class="d-flex justify-content-end mb-2">
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="TourGuide.iniciarCotizacion()">
+            <i class="fas fa-question-circle"></i> Guia de uso
+        </button>
+    </div>
     <div class="card">
         <div class="card-body card-body-child">
             <div class="form">

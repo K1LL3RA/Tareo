@@ -57,7 +57,8 @@ namespace Tareo.Business
             {
                 response.Respuesta = conceptoRepository.ListarPor(new Concepto
                 {
-                    CONCEPTO = request.Concepto
+                    CONCEPTO = request.Concepto,
+                    Usuario_Creacion = request.Usuario
                 }).Select(x => BusinessHelper.MapEntity<Concepto, ConceptoSimpleDTO>(x));
                 response.Header = HeaderOk();
             }

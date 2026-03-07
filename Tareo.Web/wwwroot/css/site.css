@@ -3710,3 +3710,76 @@ nav.navbar-acciones {
     ::-webkit-scrollbar-thumb:hover {
         background: #000;
     }
+
+/* === Dashboard === */
+.dashboard-stat-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.dashboard-stat-card .card-body {
+    padding: 18px 20px;
+    gap: 16px;
+}
+.dashboard-stat-icon {
+    opacity: 0.75;
+    margin-right: 14px;
+    flex-shrink: 0;
+}
+.dashboard-stat-label {
+    font-size: 0.82rem;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.dashboard-stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.dashboard-project-card {
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+    transition: box-shadow 0.2s;
+}
+.dashboard-project-card:hover {
+    box-shadow: 0 4px 16px rgba(0,51,102,0.15);
+}
+.dashboard-project-header {
+    background-color: #003366;
+    color: #fff;
+    border-radius: 10px 10px 0 0 !important;
+    padding: 12px 16px;
+}
+.dashboard-project-cliente {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+.dashboard-project-frente {
+    font-size: 0.82rem;
+    opacity: 0.85;
+    margin-top: 2px;
+}
+.dashboard-badge-moneda {
+    background-color: #004080;
+    color: #fff;
+    font-size: 0.72rem;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+.dashboard-project-footer {
+    background-color: #f8f9fa;
+    border-radius: 0 0 10px 10px !important;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.dashboard-btn-tareo {
+    background-color: #003366;
+    border-color: #003366;
+}
+.dashboard-btn-tareo:hover {
+    background-color: #004080;
+    border-color: #004080;
+}

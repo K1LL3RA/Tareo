@@ -377,5 +377,13 @@
       "wwwroot/js/service/concepto-service.js",
       "wwwroot/js/concepto/concepto-registro.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/home/dashboard.min.js",
+    "inputFiles": [
+      "wwwroot/js/ajax.js",
+      "wwwroot/js/service/dashboard-service.js",
+      "wwwroot/js/home/dashboard.js"
+    ]
   }
 ]

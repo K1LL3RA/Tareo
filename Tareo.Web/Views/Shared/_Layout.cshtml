@@ -22,9 +22,11 @@
         <link rel="stylesheet" href="~/css/loading.css" />
         <link rel="stylesheet" href="~/css/input-requerido.css" />
         <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/lib/intro.js/introjs.min.css" />
     </environment>
     <environment names="Production">
         <link href="~/css/site.min.css" rel="stylesheet" asp-append-version="true" />
+        <link rel="stylesheet" href="~/lib/intro.js/introjs.min.css" />
     </environment>
     <link rel="shortcut icon" href="~/favicon.png" />
 </head>
@@ -98,9 +100,13 @@
         <script src="~/js/loading.js"></script>
         <script src="~/js/ajax.js"></script>
         <script src="~/js/site.js" asp-append-version="true"></script>
+        <script src="~/lib/intro.js/intro.min.js"></script>
+        <script src="~/js/tour-guide.js" asp-append-version="true"></script>
     </environment>
     <environment names="Production">
         <script src="~/js/site.min.js" asp-append-version="true"></script>
+        <script src="~/lib/intro.js/intro.min.js"></script>
+        <script src="~/js/tour-guide.js" asp-append-version="true"></script>
     </environment>
     @await RenderSectionAsync("Scripts", required: false)
     <script>

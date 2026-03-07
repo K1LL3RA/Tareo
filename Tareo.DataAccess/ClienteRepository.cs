@@ -44,6 +44,7 @@ namespace Tareo.DataAccess
                 {
                     cmd.Parameters.Add("ruc", SqlDbType.VarChar).Value = entity.Ruc;
                     cmd.Parameters.Add("razon_social", SqlDbType.VarChar).Value = entity.Razon_Social;
+                    cmd.Parameters.Add("usuario", SqlDbType.VarChar).Value = (object)entity.Usuario_Creacion ?? DBNull.Value;
                     using (IDataReader odr = ExecuteReader(cmd))
                     {
                         while (odr.Read())

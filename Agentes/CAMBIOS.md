@@ -99,3 +99,81 @@ Usa esta tabla para saber a que agente afecta tu cambio:
 | La cadena de conexion | BD | `appsettings.json` del API |
 | Una ruta de archivo | FRONTEND + BD | `appsettings.json` del Web y del API |
 | `Constantes.cs` | TODOS | Cualquier capa que use la constante cambiada |
+
+---
+
+## 2026-03-06
+
+### FRONTEND — Mejora UX: Dashboard e inicio rapido
+
+- **Que cambie:** Nueva pagina de inicio (Dashboard) con proyectos activos y acceso directo al tareo
+- **Archivos:**
+  - `Tareo.Web/Controllers/HomeController.cs` — extendido a `BaseSesionController`, agregado `IrATareo(string key)`
+  - `Tareo.Web/Controllers/ApiClient/APIClientController.cs` — agregado `ListarCotizacionDashboard()`
+  - `Tareo.Web/Views/Home/Index.cshtml` — reescritura completa: dashboard con tarjetas y estadisticas
+  - `Tareo.Web/wwwroot/js/service/dashboard-service.js` — nuevo servicio
+  - `Tareo.Web/wwwroot/js/home/dashboard.js` — logica del dashboard
+  - `Tareo.Web/wwwroot/css/site.css` y `site.min.css` — estilos `.dashboard-*`
+  - `Tareo.Web/bundleconfig.json` — agregado bundle `home/dashboard.min.js`
+- **Impacto:** Solo afecta la pagina de inicio. No hay cambios en BD ni en API de datos.
+
+### FRONTEND — Mejora UX: Tour guiado con Intro.js
+
+- **Que cambie:** Tour interactivo paso a paso para coordinadores en los modulos Tareo, Cotizacion y Valorizacion
+- **Archivos:**
+  - `Tareo.Web/Views/Shared/_Layout.cshtml` — agregados `introjs.min.css` e `intro.min.js`, y `tour-guide.js`
+  - `Tareo.Web/wwwroot/lib/intro.js/intro.min.js` — libreria Intro.js 7.2.0 (nueva)
+  - `Tareo.Web/wwwroot/lib/intro.js/introjs.min.css` — estilos Intro.js (nuevo)
+  - `Tareo.Web/wwwroot/js/tour-guide.js` — tours por modulo (nuevo)
+  - `Tareo.Web/Views/Tareo/Index.cshtml` — boton "Guia de uso" y auto-inicio del tour
+  - `Tareo.Web/Views/CotizacionCliente/Index.cshtml` — boton "Guia de uso" y auto-inicio
+  - `Tareo.Web/Views/Valorizacion/Index.cshtml` — boton "Guia de uso" y auto-inicio
+- **Comportamiento:** Primera visita → tour automatico. Visitas siguientes → solo con boton "Guia de uso"
+- **Impacto:** Solo frontend. Sin cambios en BD ni API.
+
+### DOCUMENTACION
+
+- **Que cambie:** Creado nuevo agente de seguimiento de mejoras UX
+- **Archivo:** `Agentes/mejoras-ux.md`
+
+---
+
+## 2026-03-06 — Aislamiento de datos por Division
+
+### BD
+- **Que cambie:** Agregar columna `Cod_Division INT NOT NULL DEFAULT 1` para aislamiento por division
+- **Tablas modificadas:**
+  - `[Cliente].[dbo].[Cliente]` — nueva columna `Cod_Division`
+  - `[Tareo].[dbo].[Recurso]` — nueva columna `Cod_Division`
+  - `[Tareo].[dbo].[Concepto]` — nueva columna `Cod_Division`
+- **SPs modificados (en BD Tareo):**
+  - `Sp_Sel_Cliente` — agregado `@usuario varchar(20) = null`, filtra por division del usuario via `Usuario_Centro_Costo → Centro_Costo`
+  - `Sp_Sel_Recurso` — idem
+  - `Sp_Sel_Concepto` — idem
+- **Logica de filtro:** Si `@usuario IS NULL` → muestra todos (backward compatible). Si tiene valor → filtra por `Cod_Division IN (divisiones del usuario)`
+- **Impacto:** BACKEND — las clases Repository deben pasar `@usuario`. FRONTEND — el APIClientController debe enviar `Usuario=` en el query string.
+
+### BACKEND
+- **Que cambie:** DTOs de consulta actualizados con campo `Usuario`
+- **Archivos:**
+  - `Tareo.Business.Entities/Cliente/ClienteConsultaDTO.cs` — agregado `string Usuario`
+  - `Tareo.Business.Entities/Recurso/RecursoConsultaDTO.cs` — agregado `string Usuario`
+  - `Tareo.Business.Entities/Concepto/ConceptoConsultaDTO.cs` — agregado `string Usuario`
+- **Que cambie:** Business y Repository pasan `Usuario_Creacion` al SP `@usuario`
+- **Archivos:**
+  - `Tareo.Business/ClienteBusiness.cs` — pasa `request.Usuario` como `Usuario_Creacion`
+  - `Tareo.Business/RecursoBusiness.cs` — idem
+  - `Tareo.Business/ConceptoBusiness.cs` — idem
+  - `Tareo.DataAccess/ClienteRepository.cs` — `ListarPor` agrega param `@usuario`
+  - `Tareo.DataAccess/RecursoRepository.cs` — idem
+  - `Tareo.DataAccess/ConceptoRepository.cs` — idem
+
+### FRONTEND
+- **Que cambie:** Proxy methods envian `&Usuario={GetCurrentUserLogin()}` al API
+- **Archivos:**
+  - `Tareo.Web/Controllers/ApiClient/APIClientController.cs`:
+    - `ListarCliente` — agrega `&Usuario={GetCurrentUserLogin()}`
+    - `ListarRecurso` — idem
+    - `ListarConcepto` — idem
+- **Impacto:** Cada usuario solo ve los Clientes, Recursos y Conceptos de su division.
+

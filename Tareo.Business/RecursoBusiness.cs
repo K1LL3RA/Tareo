@@ -55,7 +55,7 @@ namespace Tareo.Business
             var response = new ResponseDTO<IEnumerable<RecursoSimpleDTO>>();
             try
             {
-                response.Respuesta = recursoRepository.ListarPor(new Recurso { Cod_Tipo_Recurso = request.CodTipoRecurso, Nombres = request.Nombres })
+                response.Respuesta = recursoRepository.ListarPor(new Recurso { Cod_Tipo_Recurso = request.CodTipoRecurso, Nombres = request.Nombres, Usuario_Creacion = request.Usuario })
                     .Select(x => BusinessHelper.MapEntity<Recurso, RecursoSimpleDTO>(x));
                 response.Header = HeaderOk();
             }

@@ -87,7 +87,7 @@ namespace Tareo.Business
             var response = new ResponseDTO<IEnumerable<ClienteDTO>>();
             try
             {
-                response.Respuesta = clienteRepository.ListarPor(new Cliente { Razon_Social = request.RazonSocial, Ruc = request.Ruc })
+                response.Respuesta = clienteRepository.ListarPor(new Cliente { Razon_Social = request.RazonSocial, Ruc = request.Ruc, Usuario_Creacion = request.Usuario })
                     .Select(x => BusinessHelper.MapEntity<Cliente, ClienteDTO>(x));
                 response.Header = HeaderOk();
             }
