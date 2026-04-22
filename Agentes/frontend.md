@@ -215,3 +215,62 @@ Todas las tablas del sistema usan `<thead class="thead-dark">` (Bootstrap). Para
 4. Crear vistas Razor en `Views/[Entidad]/`
 5. Agregar JS en `wwwroot/js/[entidad]/`
 6. Registrar el cambio en `Agentes/CAMBIOS.md`
+
+---
+
+## Dashboard de Inicio (Home/Index)
+
+**Archivo:** `Views/Home/Index.cshtml`
+**JS:** `wwwroot/js/home/dashboard.js` + `wwwroot/js/service/dashboard-service.js`
+
+Muestra todas las cotizaciones activas con tarjetas, barras de progreso de presupuesto y acceso directo al tareo.
+
+### Endpoint en APIClientController
+
+```csharp
+[HttpGet]
+public async Task<IActionResult> ListarCotizacionDashboard()
+// Llama: GET /v1/CotizacionCliente (sin filtros)
+// Retorna: Key cifrada, razonSocial, frenteCliente,
+//          montoTotal, montoUsado, montoFacturado, descripcion, codMoneda
+```
+
+### Accion IrATareo (HomeController)
+
+```csharp
+public async Task<IActionResult> IrATareo(string key)
+// 1. Descifra key → CodCotizacionCliente
+// 2. GET /v1/CotizacionCliente/{id}
+// 3. SetSesion(CLIENTE, { codCliente })
+// 4. SetSesion(FRENTE_CLIENTE, { codFrenteCliente, codUnidadCliente })
+// 5. SetSesion(COTIZACION_CLIENTE, { codCotizacionCliente })
+// 6. return Redirect("/Tareo/Index")
+```
+
+El bundle del dashboard esta registrado en `bundleconfig.json` como `home/dashboard.min.js`.
+
+---
+
+## Tour Guiado (Intro.js)
+
+**Libreria:** Intro.js v7 — `wwwroot/lib/intro.js/intro.min.js` y `introjs.min.css`
+**Cargado en:** `Views/Shared/_Layout.cshtml`
+**Logica de tours:** `wwwroot/js/tour-guide.js`
+
+### Tours Implementados
+
+| Modulo | Funcion JS | Pasos |
+|--------|-----------|-------|
+| Tareo | `TourGuide.iniciarTareo()` | 6 pasos: cliente → frente → cotizacion → buscar → grilla → guardar |
+| Cotizacion | `TourGuide.iniciarCotizacion()` | 4 pasos: nuevo → recurso → concepto → guardar |
+| Valorizacion | `TourGuide.iniciarValorizacion()` | 5 pasos: nuevo → periodo → pre-registro → confirmar → adjunto |
+
+### Comportamiento
+
+- **Primera visita:** Tour se inicia automaticamente (flag guardado en `localStorage` como `tour_[modulo]_visto`)
+- **Visitas siguientes:** Solo si el usuario hace clic en el boton "Guia" (icono `?`)
+- El tour de Tareo espera 800ms antes de iniciarse (los selectores cargan via AJAX)
+
+### Vistas con Tour
+
+`Views/Tareo/Index.cshtml`, `Views/CotizacionCliente/Index.cshtml`, `Views/Valorizacion/Index.cshtml` — todas tienen atributos `data-intro` y `data-step` en los elementos clave, y el boton "Guia de uso".
